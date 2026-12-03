@@ -111,7 +111,7 @@ era: Personal project · in progress
 recent: yes
 repo: https://github.com/jimmoffitt/bluesky-snowbot
 pushed: 2026-11-14
-img: https://raw.githubusercontent.com/jimmoffitt/bluesky-snowbot/main/docs/snowbot_dm_demo.gif
+img: images/bluesky-snowbot.png
 tags: Python, AT Protocol, SNOTEL
 topics: Weather, Bluesky
 link: @snowbot.bsky.social | https://bsky.app/profile/snowbot.bsky.social
@@ -120,13 +120,13 @@ A rebuild of SnowBot for Bluesky, now using raw weather-network data including S
 
 ## Every Effort
 year: 2026
-era: Personal project
+era: Personal project · Streamlit app
 recent: yes
 repo: https://github.com/jimmoffitt/every-effort
 pushed: 2026-12-02
-img: https://raw.githubusercontent.com/jimmoffitt/every-effort/main/docs/screenshots/combined_annual.png
+img: images/every-effort.png
 tags: Python, Streamlit, Strava API, Fitness goals
-link: Live demo | https://every-effort.streamlit.app
+link: Live Streamlit app | https://every-effort.streamlit.app
 
 A custom fitness tracker that combines goals from multiple sports into one measure of effort, built on my Strava activity data. In my case, I use it to track biking, skiing, and swimming. 
 
@@ -136,6 +136,7 @@ era: Personal project
 recent: yes
 repo: https://github.com/jimmoffitt/leaving-x
 pushed: 2026-10-03
+img: images/leaving-x.png
 tags: Python, AT Protocol, Raspberry Pi
 topics: Bluesky, Twitter
 link: @snowman-ghost.bsky.social | https://bsky.app/profile/snowman-ghost.bsky.social
@@ -144,11 +145,11 @@ Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos include
 
 ## Sonic Stats
 year: 2026
-era: Personal project
+era: Personal project · Streamlit app
 recent: yes
 repo: https://github.com/jimmoffitt/sonic-stats
 pushed: 2026-11-16
-img: https://raw.githubusercontent.com/jimmoffitt/sonic-stats/main/docs/screenshots/app-ui.png
+img: images/sonic-stats.png
 tags: Python, Streamlit, Spotify API
 
 A multi-tab Spotify listening dashboard seeded from my Spotify data export, with incremental sync and an album review queue.
@@ -159,6 +160,7 @@ era: Personal project
 recent: yes
 repo: https://github.com/jimmoffitt/postcards
 pushed: 2026-11-10
+img: images/postcards.png
 tags: Python, AT Protocol, Bluesky
 topics: Bluesky
 link: @somepostcards | https://bsky.app/profile/somepostcards.bsky.social
