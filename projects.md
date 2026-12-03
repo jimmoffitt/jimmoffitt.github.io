@@ -195,7 +195,7 @@ tags: Python, AT Protocol, Raspberry Pi
 topics: Bluesky, Twitter
 link: @snowman-ghost.bsky.social | https://bsky.app/profile/snowman-ghost.bsky.social
 
-Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts "on this day" Tweets daily. This only works with a data archive and does not use any of the XTwitter APIs. 
+Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts "on this day" Tweets daily. This only works with a data archive and does not use any of the X/Twitter APIs. 
 
 
 
@@ -245,7 +245,7 @@ color: teal
 
 ## Enterprise partner engineering
 year: 2012–2022
-era: Twitter / Gnip · Left Twitter as Staff Partner Engineer
+era: Joined Gnip as its first developer advocate and left Twitter as its first Staff Partner Engineer
 tags: Twitter APIs, Gnip, Enterprise integration
 topics: Twitter
 
