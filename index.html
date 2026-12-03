@@ -63,6 +63,11 @@ section.stream{border-top:1px solid var(--line)}
 .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:6px}
 .links a{font-weight:600;color:var(--c);text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
 .links a:hover{text-decoration:underline}
+.linklist{list-style:none;margin:auto 0 0;padding:6px 0 0;display:flex;flex-direction:column}
+.linklist li{position:relative;padding-left:16px}
+.linklist li::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--c)}
+.linklist a{font-weight:600;color:var(--c);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:32px}
+.linklist a:hover{text-decoration:underline}
 a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-radius:3px}
 .lately{margin-top:22px}
 .lately b{display:block;font:600 18px/1.2 "Barlow Condensed",sans-serif;color:#8fd3e2;margin-bottom:8px}
@@ -108,7 +113,7 @@ footer a{font-weight:600}
   <div class="in">
     <div class="who">Jim Moffitt</div>
     <h1 id="title">Twenty projects, four streams of work</h1>
-    <p id="intro">From real-time flood-warning software to Twitter data pipelines to the apps I build for myself in retirement: a history of the code I'm proudest of, grouped the way the work actually flowed.</p>
+    <p id="intro">From real-time flood-warning software to Twitter data pipelines to the apps I build for myself in retirement: a history of the projects I enjoyed the most, grouped the way the work actually flowed.</p>
     <div class="lately"><b>Lately: Strava, Spotify and Bluesky</b><div id="lately"></div></div>
     <div class="fig" aria-hidden="true">
       <svg id="river" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg>
@@ -123,6 +128,7 @@ footer a{font-weight:600}
       <button type="button" data-view="all">Code and work</button><button type="button" data-view="code">Code only</button></div></div>
     <div class="seg" role="group" aria-label="Order"><span>Order</span><div>
       <button type="button" data-order="stream">By stream</button><button type="button" data-order="newest">Newest first</button><button type="button" data-order="oldest">Oldest first</button></div></div>
+    <div class="seg" role="group" aria-label="Topic" id="topics" hidden></div>
     <div class="count" id="count" aria-live="polite"></div>
   </div>
 </div>
@@ -164,6 +170,7 @@ const parseProjects = txt => {
       else if (k === "recent") p.recent = /^(yes|true|y)$/i.test(v);
       else if (k === "repo") p.repo = v;
       else if (k === "repo label") p.repoLabel = v;
+      else if (k === "topics") p.topics = v.split(",").map(x => x.trim()).filter(Boolean);
       else if (k === "pushed") p.pushed = v;
       else if (k === "img") p.img = v;
       else if (k === "tags") p.tags = v.split(",").map(x => x.trim()).filter(Boolean);
@@ -174,27 +181,32 @@ const parseProjects = txt => {
     para.push(line);
   }
   flush();
-  streams.forEach(s => s.projects.forEach(q => { q.s = s; q.era = q.era || ""; }));
+  streams.forEach(s => s.projects.forEach(q => { q.s = s; q.era = q.era || ""; q.topics = q.topics || []; }));
   return streams.filter(s => s.projects.length);
 };
 
 const WORDS = ["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three","Twenty-four","Twenty-five"];
 const INTRO = {
-  all: "From real-time flood-warning software to Twitter data pipelines to the apps I build for myself in retirement: a history of the code I'm proudest of, grouped the way the work actually flowed.",
+  all: "From real-time flood-warning software to Twitter data pipelines to the apps I build for myself in retirement: a history of the projects I enjoyed the most, grouped the way the work actually flowed.",
   code: "Just the code: every project here has a public repository you can read, from early Gnip client libraries to this year's Bluesky bots and Streamlit dashboards."
 };
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
-const state = { view:"all", order:"stream" };
+const state = { view:"all", order:"stream", topic:"" };
+/* Topics: cross-cutting labels from each project's "topics:" line, in first-seen order */
+const allTopics = () => [...new Set(STREAMS.flatMap(s => s.projects.flatMap(p => p.topics)))];
+const hasTopic = (p, t) => p.topics.some(x => slug(x) === t);
+/* Hash: [code][-newest|-oldest][-topic], e.g. #weather, #code-newest, #oldest-twitter */
 const readHash = () => {
-  const h = location.hash.slice(1);
-  state.view = /^code/.test(h) ? "code" : "all";
-  const o = h.replace(/^code-?/,"");
-  state.order = ["newest","oldest"].includes(o) ? o : "stream";
+  let h = location.hash.slice(1);
+  const take = re => { const m = h.match(re); if (m) h = h.slice(m[0].length); return m && m[1]; };
+  state.view = take(/^(code)(-|$)/) ? "code" : "all";
+  state.order = take(/^(newest|oldest)(-|$)/) || "stream";
+  state.topic = allTopics().some(t => slug(t) === h) ? h : "";
 };
 const writeHash = () => {
-  const parts = [state.view === "code" ? "code" : "", state.order === "stream" ? "" : state.order].filter(Boolean);
+  const parts = [state.view === "code" ? "code" : "", state.order === "stream" ? "" : state.order, state.topic].filter(Boolean);
   const h = parts.join("-");
   history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
 };
@@ -221,18 +233,22 @@ const card = (p, i, showStream) => {
     <p>${esc(p.d)}</p>
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-    ${links.length ? `<div class="links">${links.map(([l,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}</div>` : ""}
+    ${links.length > 2
+      ? `<ul class="linklist">${links.map(([l,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a></li>`).join("")}</ul>`
+      : links.length ? `<div class="links">${links.map(([l,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}</div>` : ""}
   </article>`;
 };
 
 const render = () => {
-  const keep = p => state.view === "all" || !!p.repo;
+  const keep = p => (state.view === "all" || !!p.repo) && (!state.topic || hasTopic(p, state.topic));
   const streams = STREAMS.map(s => ({ ...s, list: s.projects.filter(keep) })).filter(s => s.list.length);
   const total = streams.reduce((n,s) => n + s.list.length, 0);
   const main = document.getElementById("main");
   let n = 0;
 
-  if (state.order === "stream") {
+  if (!total) {
+    main.innerHTML = `<section class="band"><div class="in"><p>No projects match these choices.</p></div></section>`;
+  } else if (state.order === "stream") {
     main.innerHTML = streams.map(s => `
       <section class="band stream" id="${s.id}" style="--c:var(${s.c})" aria-labelledby="${s.id}-h">
         <div class="in">
@@ -253,9 +269,14 @@ const render = () => {
       <div class="grid">${list.map(p => card(p, ++n, true)).join("")}</div>`).join("")}</div></section>`;
   }
 
-  document.getElementById("title").textContent = `${WORDS[total] || total} ${state.view === "code" ? "coding projects" : "projects"}, ${WORDS[streams.length].toLowerCase()} streams of work`;
+  document.getElementById("title").textContent = `${WORDS[total] || total} ${state.view === "code" ? "coding projects" : "projects"}, ${WORDS[streams.length].toLowerCase()} stream${streams.length === 1 ? "" : "s"} of work`;
   document.getElementById("intro").textContent = INTRO[state.view];
   document.getElementById("count").textContent = `${total} of ${STREAMS.reduce((n,s) => n + s.projects.length, 0)} projects shown`;
+
+  const topics = allTopics(), tbox = document.getElementById("topics");
+  tbox.hidden = !topics.length;
+  tbox.innerHTML = `<span>Topic</span><div><button type="button" data-topic="">All</button>${topics.map(t =>
+    `<button type="button" data-topic="${slug(t)}">${esc(t)}</button>`).join("")}</div>`;
 
   const legend = document.getElementById("legend");
   legend.innerHTML = streams.map(s => {
@@ -268,6 +289,7 @@ const render = () => {
 
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
   document.querySelectorAll("[data-order]").forEach(b => b.setAttribute("aria-pressed", b.dataset.order === state.order));
+  document.querySelectorAll("[data-topic]").forEach(b => b.setAttribute("aria-pressed", b.dataset.topic === state.topic));
 
   /* River: one tributary per stream, width by project count */
   const ys = streams.length === 4 ? [40,110,190,260] : streams.map((_, i) => 40 + i * (220 / Math.max(1, streams.length - 1)));
@@ -289,10 +311,11 @@ const render = () => {
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-jump]");
   if (a) { e.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) { el.scrollIntoView({ block:"start" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } return; }
-  const v = e.target.closest("[data-view]"), o = e.target.closest("[data-order]");
+  const v = e.target.closest("[data-view]"), o = e.target.closest("[data-order]"), t = e.target.closest("[data-topic]");
   if (v) state.view = v.dataset.view;
   if (o) state.order = o.dataset.order;
-  if (v || o) { writeHash(); render(); }
+  if (t) state.topic = t.dataset.topic;
+  if (v || o || t) { writeHash(); render(); }
 });
 addEventListener("hashchange", () => { readHash(); render(); });
 const liveRefresh = () => {

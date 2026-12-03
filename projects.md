@@ -60,8 +60,20 @@
                 value is only the fallback.
   img:          Screenshot for the card thumbnail. Either a full URL
                 or a path inside this repo, like images/every-effort.png.
+                Screenshots in this repo live in images/, named with a
+                short lowercase-hyphenated project name: the repo name
+                when there is one (bluesky-snowbot.png, sonic-stats.png),
+                otherwise a short description (flood-software.png).
+                Use .png for screenshots, .gif for animations; add -2, -3
+                for extra images. Thumbnails crop to the top-left, 120px
+                tall, so put the interesting part there.
                 If the image fails to load, the card simply hides it.
   tags:         Comma-separated labels shown as small pills.
+  topics:       Comma-separated cross-cutting topics, e.g. Weather, Bluesky.
+                Each distinct topic becomes a "Topic" filter button in
+                the bar, so a topic can gather projects from different
+                sections (professional and personal weather work, say).
+                Spell a topic the same way every time.
   link:         Extra link, written as  Label | URL
                 Repeat the line for more links, e.g.
                   link: Live demo | https://every-effort.streamlit.app
@@ -101,6 +113,7 @@ repo: https://github.com/jimmoffitt/bluesky-snowbot
 pushed: 2026-11-14
 img: https://raw.githubusercontent.com/jimmoffitt/bluesky-snowbot/main/docs/snowbot_dm_demo.gif
 tags: Python, AT Protocol, SNOTEL
+topics: Weather, Bluesky
 link: @snowbot.bsky.social | https://bsky.app/profile/snowbot.bsky.social
 
 A rebuild of SnowBot for Bluesky, now using raw weather-network data including SNOTEL.
@@ -124,6 +137,7 @@ recent: yes
 repo: https://github.com/jimmoffitt/leaving-x
 pushed: 2026-10-03
 tags: Python, AT Protocol, Raspberry Pi
+topics: Bluesky, Twitter
 link: @snowman-ghost.bsky.social | https://bsky.app/profile/snowman-ghost.bsky.social
 
 Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts "on this day" Tweets daily. This only works with a data archive and does not use any of the XTwitter APIs. 
@@ -146,6 +160,7 @@ recent: yes
 repo: https://github.com/jimmoffitt/postcards
 pushed: 2026-11-10
 tags: Python, AT Protocol, Bluesky
+topics: Bluesky
 link: @somepostcards | https://bsky.app/profile/somepostcards.bsky.social
 link: @athome-postcards | https://bsky.app/profile/athome-postcards.bsky.social
 
@@ -159,14 +174,20 @@ repo: https://github.com/jimmoffitt/bluesky-weather-bot
 pushed: 2026-10-21
 img: https://raw.githubusercontent.com/jimmoffitt/bluesky-weather-bot/main/docs/screenshot_forecast_card.png
 tags: Python, Raspberry Pi, SQLite, AT Protocol
+topics: Weather, Bluesky
 link: @zipwx.bsky.social | https://bsky.app/profile/zipwx.bsky.social
 
 A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.
+
+# Weather bots and flood warning
+> Getting the right environmental data to people in time to act on it.
+color: blue
 
 ## Real-time flood-warning software
 year: 1999–2012
 era: OneRain · Software engineer
 tags: Real-time data, Hydrology, Early warning
+topics: Weather
 
 Joined a start-up focused on installing and monitoring flood warning systems. Developed real-time software, became lead developer for flagship Windows project, then helped build out web version, focusing on UI and API details, while helping in the DBA area.
 
@@ -176,6 +197,7 @@ era: Twitter era · flood warning and partner support
 repo: https://github.com/jimmoffitt/SocialFlood
 img: https://raw.githubusercontent.com/jimmoffitt/SocialFlood/master/imgs/SocialFlood.png
 tags: Twitter APIs, Flood warning, Crowd-mapping, Disaster response
+topics: Weather, Twitter
 
 After the 2013 Colorado Flood, I explored how Twitter could strengthen flood early-warning systems, work I presented at COP23 and NASA JPL. I was also partner support for PetaJakarta.org, which mapped flooding in Jakarta from residents' Tweets: their technical supporter for integrating the Twitter APIs, and their internal advocate at Twitter, keeping communication flowing between legal, product, and trust and safety.
 
@@ -187,6 +209,7 @@ era: Twitter era
 repo: https://github.com/twitterdev/SnowBotDev
 img: https://raw.githubusercontent.com/twitterdev/SnowBotDev/master/docs/screenshots/snowbot_features.png
 tags: Twitter DM API, Bots
+topics: Weather, Twitter
 
 A Direct Message bot on Twitter that answered snow and weather questions, using data from SnoCountry.
 
@@ -198,6 +221,7 @@ color: teal
 year: 2012
 era: Twitter / Gnip · Staff Partner Engineer
 tags: Twitter APIs, Gnip, Enterprise integration
+topics: Twitter
 
 Technical lead for strategic enterprise customers consuming Twitter data at scale, including Salesforce, Google, Apple and Netflix, and support for engineering and product teams at Microsoft, Sprout Social and Sprinklr.
 
@@ -205,6 +229,7 @@ Technical lead for strategic enterprise customers consuming Twitter data at scal
 year: 2019
 era: Twitter / Gnip
 tags: Log analysis, Usage analytics
+topics: Twitter
 
 Mined API request logs to show who was actually requesting Twitter data. The analysis became foundational to many rounds of contract renewals.
 
@@ -213,6 +238,7 @@ year: 2016–2022
 era: Twitter · open-source maintainer
 repo: https://github.com/xdevplatform/search-tweets-python
 tags: Python, Twitter API v2, Open source
+topics: Twitter
 
 A Python client for Twitter's search and count endpoints that grew out of Twitter's data science team. I adopted it and developed the Twitter API v2 version, and it became my most active open-source project at Twitter.
 
@@ -234,14 +260,16 @@ year: 2015
 era: Twitter / Gnip · customer tool
 repo: https://github.com/jimmoffitt/json2csv
 tags: Ruby, JSON, CSV
+topics: Twitter
 
-Turned nested Tweet JSON into flat CSV so customers could work with Twitter data in spreadsheets and analysis tools.
+So many, so many, so many customers asked about working with CSV data. Turned nested Tweet JSON into flat CSV so customers could work with Twitter data in spreadsheets and analysis tools. It ended up being quite useful and was a fun exercise with object oriented design. 
 
 ## Geo-query tools
 year: 2013
 era: Twitter / Gnip · customer tool
 repo: https://github.com/jimmoffitt/bounding-boxes
 tags: Python, Geospatial, Twitter APIs
+topics: Twitter
 
 Helped customers build location-based queries for filtering Twitter data by place.
 
@@ -250,5 +278,6 @@ year: 2016
 era: Twitter / Gnip · customer tool
 repo: https://github.com/jimmoffitt/rules-migrator
 tags: Ruby, Migration, Twitter APIs
+topics: Twitter
 
-Developed a set of tools to help partner migrate their firehose filtering logic 
+Developed a set of tools to help partners migrate their firehose filtering logic to a new version of the Twitter API. Many customers had hundreds of thousands of filters and this tool automated the syntax translation process, generating translated rules and lists of catorgorized exceptions. 
