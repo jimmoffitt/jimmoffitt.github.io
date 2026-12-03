@@ -278,7 +278,6 @@ year: 2019
 era: Twitter · Hack Week project, built with John Demos
 repo: https://github.com/xdevplatform/live-leaderboard
 img: images/live-leaderboard.png
-img focus: center
 link: Tutorial | https://dev.to/twitterdev/building-a-live-leaderboard-on-twitter-49g9
 link: Twitter blog post | https://blog.x.com/en_us/topics/insights/2020/building-a-real-time-golf-leaderboard
 tags: Python, Flask, Account Activity API, Twitter DM API, PostgreSQL, Heroku
