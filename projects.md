@@ -36,7 +36,7 @@
   SECTION SETTINGS
   ---------------------------------------------------------------
   > text        The section's intro sentence (one line).
-  color:        gold, teal, blue or coral. Colours the section dot,
+  color:        aqua (or teal), blue, green, gold or coral. Colours the section dot,
                 its cards, and its stream in the river picture.
 
   ---------------------------------------------------------------
@@ -115,7 +115,7 @@
 
 # Personal apps
 > What I've been building over the past year: dashboards and tools for my own life, shared when they're useful to others.
-color: gold
+color: aqua
 
 ## SnowBot on Bluesky
 year: 2026
@@ -241,7 +241,7 @@ A Direct Message webhook-driven bot on Twitter built to demonstrate the (then ne
 
 # Moving and shaping data
 > Getting high-volume, real-time data where it needs to go, and the small tools that turn it into something people can use.
-color: teal
+color: green
 
 ## Enterprise partner engineering
 year: 2012–2022

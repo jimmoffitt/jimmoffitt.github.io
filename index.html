@@ -18,11 +18,11 @@
   --bg:light-dark(#f5f7f7,#0b1d22);--ink:light-dark(#10262c,#e6eef0);--muted:light-dark(#4d6268,#9fb3b8);
   --card:light-dark(#ffffff,#122a31);--line:light-dark(#d9e2e4,#21404a);
   --river:#0d3b45;--river2:#082a32;
-  --s1:#3fb6cf;--s2:#e8613f;--s3:#4a86d6;--s4:#c9a227}
+  --s1:#3fb6cf;--s2:#e8613f;--s3:#4a86d6;--s4:#c9a227;--s5:#7ccf6b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
@@ -42,8 +42,6 @@ h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.
 .hero .who{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:20px;color:#8fd3e2;margin-bottom:10px}
 .fig{position:relative;height:clamp(90px,11vw,140px);margin-top:20px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.flow{stroke-dasharray:6 14;animation:run 2.4s linear infinite}
-@keyframes run{to{stroke-dashoffset:-40}}
 /* legend / nav */
 .legend{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:1px;background:#1d5360;border-top:1px solid #1d5360;margin:0 calc(-1*max(5vw,16px))}
 .legend a{display:block;background:var(--river2);padding:10px max(2vw,14px);text-decoration:none;min-height:44px}
@@ -68,12 +66,14 @@ section.stream{border-top:1px solid var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0}
 .tags li{font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:6px}
-.links a{font-weight:600;color:var(--c);text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.links a{font-weight:600;color:var(--lc);text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
 .links a:hover{text-decoration:underline}
+/* Link text: a deeper shade of the section colour on light cards, so light greens and aquas stay readable */
+.card{--lc:light-dark(color-mix(in srgb,var(--c) 50%,#10262c),var(--c))}
 .linklist{list-style:none;margin:auto 0 0;padding:6px 0 0;display:flex;flex-direction:column}
 .linklist li{position:relative;padding-left:16px}
 .linklist li::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--c)}
-.linklist a{font-weight:600;color:var(--c);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:32px}
+.linklist a{font-weight:600;color:var(--lc);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:32px}
 .linklist a:hover{text-decoration:underline}
 a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-radius:3px}
 .lately{margin-top:22px}
@@ -123,7 +123,7 @@ footer a{font-weight:600}
   <div class="in">
     <div class="who">Jim Moffitt</div>
     <h1 id="title">Twenty projects, four streams of work</h1>
-    <p id="intro">From real-time flood-warning software to Twitter data pipelines to the apps I build for myself in retirement: a history of the projects I enjoyed the most, grouped the way the work actually flowed.</p>
+    <p id="intro">From real-time flood-warning software to Twitter data pipelines to the apps I build for myself these days: a history of the projects I enjoyed the most, grouped the way the work actually flowed.</p>
     <div class="lately"><b>Lately: Bluesky, Strava, and Spotify</b><div id="lately"></div></div>
     <div class="fig" aria-hidden="true">
       <svg id="river" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg>
@@ -153,7 +153,7 @@ footer a{font-weight:600}
 {
 /* Projects are loaded from projects.md (same folder). Edit that file, not this one. */
 let STREAMS = [];
-const COLORS = { gold:"--s4", teal:"--s1", blue:"--s3", coral:"--s2" };
+const COLORS = { gold:"--s4", teal:"--s1", aqua:"--s1", blue:"--s3", coral:"--s2", green:"--s5" };
 const parseProjects = txt => {
   txt = txt.replace(/<!--[\s\S]*?-->/g, "");
   const streams = []; let st = null, p = null, inFields = false, para = [];
@@ -200,7 +200,7 @@ const parseProjects = txt => {
 
 const WORDS = ["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three","Twenty-four","Twenty-five"];
 const INTRO = {
-  all: "From real-time flood-warning software to Twitter data pipelines to the apps I build for myself in retirement: a history of the projects I enjoyed the most, grouped the way the work actually flowed.",
+  all: "From real-time flood-warning software to Twitter data pipelines to the apps I build for myself these days: a history of the projects I enjoyed the most, grouped the way the work actually flowed.",
   code: "Just the code: every project here has a public repository you can read, from early Gnip client libraries to this year's Bluesky bots and Streamlit dashboards."
 };
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -305,21 +305,47 @@ const render = () => {
   document.querySelectorAll("[data-order]").forEach(b => b.setAttribute("aria-pressed", b.dataset.order === state.order));
   document.querySelectorAll("[data-topic]").forEach(b => b.setAttribute("aria-pressed", b.dataset.topic === state.topic));
 
-  /* River: one tributary per stream, width by project count */
-  const ys = streams.length === 4 ? [40,110,190,260] : streams.map((_, i) => 40 + i * (220 / Math.max(1, streams.length - 1)));
-  const mx = 720, my = 170;
-  let svg = "";
-  streams.forEach((s, i) => {
-    const w = 6 + s.list.length * 3.2, y = ys[i];
-    const d = `M0 ${y} C 260 ${y}, 420 ${y + (my - y) * .35}, ${mx} ${my}`;
-    svg += `<path d="${d}" fill="none" vector-effect="non-scaling-stroke" stroke="var(${s.c})" stroke-width="${w}" stroke-linecap="round" opacity=".9"/>`;
-    svg += `<path class="flow" d="${d}" fill="none" vector-effect="non-scaling-stroke" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>`;
-  });
-  const out = `M${mx} ${my} C 820 ${my}, 900 ${my + 10}, 1000 ${my + 10}`;
-  svg += `<path d="${out}" fill="none" vector-effect="non-scaling-stroke" stroke="#d7eef2" stroke-width="${16 + total * 1.4}" stroke-linecap="round" opacity=".85"/>`;
-  svg += `<path class="flow" d="${out}" fill="none" vector-effect="non-scaling-stroke" stroke="#0d3b45" stroke-opacity=".5" stroke-width="2"/>`;
-  document.getElementById("river").innerHTML = svg;
+  /* Coil: one strand per stream, width by project count, winding into a tube */
+  coil.streams = streams;
+  drawCoil();
 };
+
+/* Three strands come in from the left, meet, and wind around each other into a
+   tube that slowly turns. Strands behind the tube are dimmed; strands in front
+   are drawn over it. Reduced motion draws one still frame. */
+const coil = { streams: [], t: 0, raf: 0 };
+const COIL = { x1: 470, cy: 160, r: 44, turns: 3.2, step: 6 };
+const smooth = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+const drawCoil = () => {
+  const ss = coil.streams, n = ss.length, svgEl = document.getElementById("river");
+  if (!n) { svgEl.innerHTML = ""; return; }
+  const { x1, cy, r, turns, step } = COIL, k = turns * 2 * Math.PI / (1000 - x1);
+  const y0 = n === 1 ? [cy] : ss.map((_, i) => 40 + i * (220 / (n - 1)));
+  const back = [], front = [];
+  ss.forEach((s, i) => {
+    const w = 4 + s.list.length * 1.6, ph = i * 2 * Math.PI / n;
+    let run = [], side = null;
+    const flush = () => { if (run.length > 1) (side ? front : back).push({ d: "M" + run.join(" L"), c: s.c, w }); };
+    for (let x = 0; x <= 1000; x += step) {
+      const a = k * (x - x1) + ph + coil.t;
+      const e = smooth((x - 0.55 * x1) / (0.45 * x1));      /* coil amplitude ramps in after the strands converge */
+      const y = y0[i] + (cy - y0[i]) * smooth(x / (0.8 * x1)) + r * e * Math.sin(a);
+      const inFront = e < 0.25 || Math.cos(a) >= 0;
+      const pt = `${x} ${y.toFixed(1)}`;
+      if (side !== null && inFront !== side) { run.push(pt); flush(); run = [run[run.length - 1]]; }
+      side = inFront; run.push(pt);
+    }
+    flush();
+  });
+  const seg = (o, op) => `<path d="${o.d}" fill="none" vector-effect="non-scaling-stroke" stroke="var(${o.c})" stroke-width="${o.w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+  const tube = `<path d="M${x1} ${cy} L1000 ${cy}" fill="none" vector-effect="non-scaling-stroke" stroke="#d7eef2" stroke-opacity=".12" stroke-width="${(2 * r * 0.47 + 14).toFixed(0)}" stroke-linecap="round"/>`;
+  svgEl.innerHTML = back.map(o => seg(o, .45)).join("") + tube + front.map(o => seg(o, .95)).join("");
+};
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const spin = now => { coil.t = -now / 1400; drawCoil(); coil.raf = requestAnimationFrame(spin); };
+const startSpin = () => { cancelAnimationFrame(coil.raf); if (!still.matches) coil.raf = requestAnimationFrame(spin); };
+still.addEventListener?.("change", startSpin);
+startSpin();
 
 /* In-page jumps use scrollIntoView so the view/order hash stays intact */
 document.addEventListener("click", e => {
