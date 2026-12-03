@@ -276,29 +276,14 @@ topics: Twitter
 
 Mined API request logs to show who was actually requesting Twitter data. The analysis became foundational to many rounds of contract renewals.
 
-## JSON-to-CSV converter
-year: 2015
-era: Twitter / Gnip · customer tool
-repo: https://github.com/jimmoffitt/json2csv
-tags: Ruby, JSON, CSV
-topics: Twitter
-
-So many, so many, so many customers asked about working with CSV data. Turned nested Tweet JSON into flat CSV so customers could work with Twitter data in spreadsheets and analysis tools. It ended up being quite useful and was a fun exercise with object oriented design. 
-
-## Geo-query tools
-year: 2013
-era: Twitter / Gnip · customer tool
-repo: https://github.com/jimmoffitt/bounding-boxes
-tags: Python, Geospatial, Twitter APIs
-topics: Twitter
-
-Helped customers build location-based queries for filtering Twitter data by place.
-
-## Rules migration tools
-year: 2016
-era: Twitter / Gnip · customer tool
+## Customer tools
+year: 2013–2017
+era: Twitter / Gnip · customer tools
 repo: https://github.com/jimmoffitt/rules-migrator
-tags: Ruby, Migration, Twitter APIs
+repo label: Rules migrator
+link: JSON-to-CSV converter | https://github.com/jimmoffitt/json2csv
+link: Geo-query tools | https://github.com/jimmoffitt/bounding-boxes
+tags: Ruby, Python, JSON, CSV, Geospatial, Migration, Twitter APIs
 topics: Twitter
 
-Developed a set of tools to help partners migrate their firehose filtering logic to a new version of the Twitter API. Many customers had hundreds of thousands of filters and this tool automated the syntax translation process, generating translated rules and lists of categorized exceptions. 
+Small tools built for what customers kept asking for. Rules migrator translated firehose filtering logic to a new version of the Twitter API: many customers had hundreds of thousands of filters, and it generated translated rules plus lists of categorized exceptions. A JSON-to-CSV converter flattened nested Tweet JSON for spreadsheets and analysis tools (so many customers asked), and was a fun exercise in object-oriented design. Geo-query tools helped customers build location-based queries for filtering Twitter data by place.
