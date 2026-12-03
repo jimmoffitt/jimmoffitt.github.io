@@ -76,6 +76,9 @@
   img zoom:     Magnify the thumbnail toward the focus point, e.g. 2.5
                 to show just the upper-right corner of a big screenshot.
                 Leave it out for no zoom.
+  img fit:      "whole" shows that image uncropped on its own full-width
+                row below the others. Use it for wide strips, like a
+                one-line post, that a 120px tile would cut off.
                 If the image fails to load, the card simply hides it.
   tags:         Comma-separated labels shown as small pills.
   topics:       Comma-separated cross-cutting topics, e.g. Weather, Bluesky.
@@ -121,6 +124,8 @@ recent: yes
 repo: https://github.com/jimmoffitt/bluesky-snowbot
 pushed: 2026-11-14
 img: images/bluesky-snowbot.png
+img: images/bluesky-snowbot-2.png
+img fit: whole
 tags: Python, AT Protocol, SNOTEL
 topics: Weather, Bluesky
 link: @snowbot.bsky.social | https://bsky.app/profile/snowbot.bsky.social
@@ -270,7 +275,7 @@ A Python client for Twitter's search and count endpoints that grew out of Twitte
 
 ## API request-data analysis
 year: 2019
-era: Twitter / Gnip
+era: Twitter / Gnip · internal tool
 tags: Log analysis, Usage analytics
 topics: Twitter
 

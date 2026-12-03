@@ -100,7 +100,9 @@ a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-rad
 .stream-tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .yr{font-weight:600;color:var(--ink)}
 .undated{color:var(--muted)}
-.thumbs{display:flex;gap:6px;margin-right:44px}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-right:44px}
+.thumb.whole{flex:1 0 100%;height:auto;background:var(--card)}
+.thumb.whole img{height:auto;object-fit:contain}
 .thumb{display:block;flex:1;height:120px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .3s;transform:scale(var(--z,1));transform-origin:var(--f,top left)}
 .thumb:hover img{transform:scale(calc(var(--z,1) * 1.04))}
@@ -176,6 +178,7 @@ const parseProjects = txt => {
       else if (k === "img") p.imgs.push({ src: v });
       else if (k === "img focus" && p.imgs.length && /^[a-z0-9.% ]+$/i.test(v)) p.imgs[p.imgs.length - 1].focus = v.toLowerCase();
       else if (k === "img zoom" && p.imgs.length && parseFloat(v) >= 1) p.imgs[p.imgs.length - 1].zoom = parseFloat(v);
+      else if (k === "img fit" && p.imgs.length) p.imgs[p.imgs.length - 1].whole = /^whole$/i.test(v);
       else if (k === "tags") p.tags = v.split(",").map(x => x.trim()).filter(Boolean);
       else if (k === "link") { const [l, u] = v.split("|").map(x => x.trim()); if (l && u) p.links.push([l, u]); }
       continue;
@@ -230,7 +233,7 @@ const card = (p, i, showStream) => {
     <span class="num" aria-label="Number ${i}">${i}</span>
     ${p.recent ? `<span class="badge">Recent work</span>` : ""}
     ${showStream ? `<span class="stream-tag">${esc(p.s.name)}</span>` : ""}
-    ${p.imgs.length ? `<div class="thumbs">${p.imgs.map((m, k) => `<a class="thumb" href="${esc(m.src)}" target="_blank" rel="noopener" aria-label="Screenshot${p.imgs.length > 1 ? ` ${k + 1}` : ""} of ${esc(p.t)}"><img src="${esc(m.src)}" alt="" loading="lazy"${m.focus || m.zoom ? ` style="${m.focus ? `object-position:${esc(m.focus)};--f:${esc(m.focus)};` : ""}${m.zoom ? `--z:${m.zoom}` : ""}"` : ""} onerror="const t=this.closest('.thumbs');this.parentNode.remove();if(t&&!t.children.length)t.remove()"></a>`).join("")}</div>` : ""}
+    ${p.imgs.length ? `<div class="thumbs">${p.imgs.map((m, k) => `<a class="thumb${m.whole ? " whole" : ""}" href="${esc(m.src)}" target="_blank" rel="noopener" aria-label="Screenshot${p.imgs.length > 1 ? ` ${k + 1}` : ""} of ${esc(p.t)}"><img src="${esc(m.src)}" alt="" loading="lazy"${m.focus || m.zoom ? ` style="${m.focus ? `object-position:${esc(m.focus)};--f:${esc(m.focus)};` : ""}${m.zoom ? `--z:${m.zoom}` : ""}"` : ""} onerror="const t=this.closest('.thumbs');this.parentNode.remove();if(t&&!t.children.length)t.remove()"></a>`).join("")}</div>` : ""}
     <h3>${esc(p.t)}</h3>
     <div class="era">${p.y ? `<span class="yr">${yearLabel(p)}</span> · ` : ""}${esc(p.era)}</div>
     <p>${esc(p.d)}</p>
