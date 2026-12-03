@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jim Moffitt — Projects</title>
+<meta name="description" content="A history of coding projects by Jim Moffitt: real-time data, small tools, weather and flood warning, and personal apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field engineer's logbook — plain, exact, a little proud.
+   IDEA: a river-gauge record; four streams of work feeding one channel.
+   PICTURE: four tributaries merging into one river, sized by project count.
+   COLOUR and TYPE: deep river teal band, white paper, one colour per stream; Barlow Condensed signage + Source Sans 3.
+   LAYOUT: hero band with river; stream legend doubles as section nav; numbered cards per stream. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f7f7,#0b1d22);--ink:light-dark(#10262c,#e6eef0);--muted:light-dark(#4d6268,#9fb3b8);
+  --card:light-dark(#ffffff,#122a31);--line:light-dark(#d9e2e4,#21404a);
+  --river:#0d3b45;--river2:#082a32;
+  --s1:#3fb6cf;--s2:#e8613f;--s3:#4a86d6;--s4:#c9a227}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--river),var(--river2));color:#eaf4f6;padding-bottom:0}
+.hero h1{font-size:clamp(34px,5.2vw,52px);font-weight:700;max-width:18ch}
+.hero p{max-width:62ch;color:#bcd3d8;margin:14px 0 0;font-size:17px}
+.hero .who{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:20px;color:#8fd3e2;margin-bottom:10px}
+.fig{position:relative;height:clamp(180px,26vw,300px);margin-top:28px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.flow{stroke-dasharray:6 14;animation:run 2.4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-40}}
+/* legend / nav */
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1d5360;border-top:1px solid #1d5360;margin:0 calc(-1*max(5vw,16px))}
+.legend a{display:block;background:var(--river2);padding:16px max(2vw,14px);text-decoration:none;min-height:44px}
+.legend a:hover,.legend a:focus-visible{background:#0f3a44;outline:none}
+.legend b{display:block;font:600 19px/1.15 "Barlow Condensed",sans-serif;color:#fff}
+.legend span{font-size:14px;color:#a9c4ca}
+.legend i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-bottom:8px}
+@media(max-width:820px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* sections */
+section.stream{border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:22px}
+.head h2{font-size:clamp(30px,3.6vw,40px);font-weight:700}
+.head h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:12px;vertical-align:.12em}
+.head p{margin:0;color:var(--muted);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.num{position:absolute;top:14px;right:16px;font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--c);opacity:.9}
+.card h3{font-size:24px;font-weight:600;padding-right:44px}
+.era{font-size:14px;color:var(--muted)}
+.card p{margin:0}
+.note{font-size:15px;border-left:3px solid var(--c);padding-left:10px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0}
+.tags li{font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:6px}
+.links a{font-weight:600;color:var(--c);text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-radius:3px}
+.lately{margin-top:22px}
+.lately b{display:block;font:600 18px/1.2 "Barlow Condensed",sans-serif;color:#8fd3e2;margin-bottom:8px}
+#lately{display:flex;flex-wrap:wrap;gap:8px}
+#lately a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+#lately a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px}
+#lately a:hover,#lately a:focus-visible{background:rgba(255,255,255,.18)}
+.card.recent{border:2px solid var(--c);box-shadow:0 8px 24px -14px var(--c)}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--c);color:#0b1d22}
+.card.flash{outline:3px solid var(--c);outline-offset:3px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer a{font-weight:600}
+.legend span.k{display:block;background:var(--river2);padding:16px max(2vw,14px)}
+/* controls */
+.bar{background:var(--card);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+@media(min-width:900px){.bar{position:sticky;top:0;z-index:5}}
+.bar .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seg>span{font-size:14px;color:var(--muted);margin-right:2px}
+.seg div{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--river);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--s1);outline-offset:-3px}
+.count{font-size:14px;color:var(--muted);margin-left:auto}
+/* chronological */
+.year{display:flex;align-items:baseline;gap:14px;margin:30px 0 14px}
+.year:first-child{margin-top:0}
+.year h2{font-size:clamp(30px,3.6vw,40px);font-weight:700}
+.year::after{content:"";flex:1;border-top:1px solid var(--line)}
+.stream-tag{font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px}
+.stream-tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.yr{font-weight:600;color:var(--ink)}
+.undated{color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer a{font-weight:600}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="in">
+    <div class="who">Jim Moffitt</div>
+    <h1 id="title">Twenty projects, four streams of work</h1>
+    <p id="intro">From real-time flood-warning software to Twitter data pipelines to the apps I build for myself in retirement: a history of the code I'm proudest of, grouped the way the work actually flowed.</p>
+    <div class="lately"><b>Lately: Strava, Spotify and Bluesky</b><div id="lately"></div></div>
+    <div class="fig" aria-hidden="true">
+      <svg id="river" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg>
+    </div>
+    <nav class="legend" id="legend" aria-label="Project streams"></nav>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="in">
+    <div class="seg" role="group" aria-label="Which projects"><span>Show</span><div>
+      <button type="button" data-view="all">Code and work</button><button type="button" data-view="code">Code only</button></div></div>
+    <div class="seg" role="group" aria-label="Order"><span>Order</span><div>
+      <button type="button" data-order="stream">By stream</button><button type="button" data-order="newest">Newest first</button><button type="button" data-order="oldest">Oldest first</button></div></div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<footer class="band">
+  <div class="in">More on <a href="https://github.com/jimmoffitt">GitHub</a></div>
+</footer>
+
+<script>
+{
+/* =========================================================
+   EDIT PROJECTS HERE.
+   y:      start year, used for the chronological sort (leave out if unknown)
+   pushed: date of the last push to the repo. Recent projects pushed within the
+           last 365 days show a range, e.g. 2024–2026. On GitHub Pages this is
+           refreshed live from the GitHub API; the value here is the fallback.
+   repo:  public repository; projects with a repo appear in "Code only"
+   links: other links (demos, Bluesky accounts)
+   ========================================================= */
+const GH = "https://github.com/jimmoffitt/";
+const STREAMS = [
+  { id:"personal-apps", name:"Personal apps", c:"--s4",
+    blurb:"What I've been building over the past year: dashboards and tools for my own life, shared when they're useful to others.",
+    projects:[
+      { t:"SnowBot on Bluesky", recent:true, y:2026, era:"Personal project · in progress",
+        d:"A rebuild of SnowBot for Bluesky, now using raw weather-network data including SNOTEL.",
+        tags:["Python","AT Protocol","SNOTEL"], repo:GH+"bluesky-snowbot", pushed:"2026-11-14",
+        links:[["@snowbot.bsky.social","https://bsky.app/profile/snowbot.bsky.social"]] },
+      { t:"Every Effort", recent:true, y:2026, era:"Personal project",
+        d:"A custom fitness tracker that combines goals from multiple sports into one measure of effort, built on my Strava activity data. A favorite view: Annual Equity Bike Miles.",
+        tags:["Python","Streamlit","Strava API","Fitness goals"], repo:GH+"every-effort", pushed:"2026-12-02",
+        links:[["Live demo","https://every-effort.streamlit.app"]] },
+      { t:"Leaving X", recent:true, y:2024, era:"Personal project",
+        d:"Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts \"on this day\" Tweets daily, and reruns only post what's missing.",
+        tags:["Python","AT Protocol","Raspberry Pi"], repo:GH+"leaving-x", pushed:"2026-10-03" },
+      { t:"Sonic Stats", recent:true, y:2026, era:"Personal project",
+        d:"A multi-tab Spotify listening dashboard seeded from my Spotify data export, with incremental sync and an album review queue.",
+        tags:["Python","Streamlit","Spotify API"], repo:GH+"sonic-stats", pushed:"2026-11-16" },
+      { t:"Postcards photography bots", recent:true, y:2026, era:"Personal project",
+        d:"Automated photo feeds on Bluesky, built on the Postcards project and running as @SomePostcards and @AtHome-Postcards.",
+        tags:["Python","AT Protocol","Bluesky"], repo:GH+"postcards", pushed:"2026-11-10" },
+      { t:"Spending tracker", y:2026, era:"Personal project",
+        d:"Imports card statements, auto-categorizes transactions with editable rules, and keeps big one-off items out of the monthly picture.",
+        tags:["Python","Streamlit","SQLite"] }
+    ]},
+  { id:"weather", name:"Weather bots and flood warning", c:"--s3",
+    blurb:"Getting the right environmental data to people in time to act on it.",
+    projects:[
+      { t:"Real-time flood-warning software", era:"OneRain · Lead Developer",
+        d:"Lead developer on real-time software for flood-warning networks.",
+        tags:["Real-time data","Hydrology","Early warning"] },
+      { t:"SocialFlood", y:2014, era:"Twitter era · after the 2013 Colorado Flood",
+        d:"Explored how Twitter could strengthen flood early-warning systems after the 2013 Colorado Flood. Presented at COP23 and NASA JPL.",
+        note:"This work earned the 2017 NHWC Innovation Award and the USGS Eugene M. Shoemaker Communications Award.",
+        tags:["Twitter APIs","Flood warning"], repo:GH+"SocialFlood" },
+      { t:"PetaJakarta.org", era:"Twitter · internal advocate",
+        d:"PetaJakarta.org mapped flooding in Jakarta from residents' Tweets. I was the project's internal advocate at Twitter, helping keep communication flowing between legal, product, and trust and safety.",
+        tags:["Crowd-mapping","Disaster response","Cross-team advocacy"] },
+      { t:"Twitter SnowBot (@SnowBotDev)", y:2017, era:"Twitter era",
+        d:"A Direct Message bot that answered snow and weather questions, built as a Twitter developer example with data from SnoCountry.",
+        tags:["Twitter DM API","Bots"], repo:"https://github.com/twitterdev/SnowBotDev" },
+      { t:"ZipWx weather bot", recent:true, y:2026, era:"Personal project",
+        d:"A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.",
+        tags:["Python","Raspberry Pi","SQLite","AT Protocol"], repo:GH+"bluesky-weather-bot", pushed:"2026-10-21",
+        links:[["@zipwx.bsky.social","https://bsky.app/profile/zipwx.bsky.social"]] }
+    ]},
+  { id:"moving-and-shaping-data", name:"Moving and shaping data", c:"--s1",
+    blurb:"Getting high-volume, real-time data where it needs to go, and the small tools that turn it into something people can use.",
+    projects:[
+      { t:"Enterprise partner engineering", y:2012, era:"Twitter / Gnip · Staff Partner Engineer",
+        d:"Technical lead for strategic enterprise customers consuming Twitter data at scale, including Salesforce, Google, Apple and Netflix, and support for engineering and product teams at Microsoft, Sprout Social and Sprinklr.",
+        tags:["Twitter APIs","Gnip","Enterprise integration"] },
+      { t:"API request-data analysis", era:"Twitter / Gnip",
+        d:"Mined API request logs to show who was actually requesting Twitter data. The analysis became foundational to many rounds of contract renewals.",
+        tags:["Log analysis","Usage analytics"] },
+      { t:"search-tweets-python", y:2020, era:"Twitter · open-source maintainer",
+        d:"A Python client for Twitter's search and count endpoints that grew out of Twitter's data science team. I adopted it and developed the Twitter API v2 version, and it became my most active open-source project at Twitter.",
+        tags:["Python","Twitter API v2","Open source"], repo:"https://github.com/xdevplatform/search-tweets-python" },
+      { t:"Developer advocacy at Tinybird", y:2023, era:"Tinybird · Senior Developer Advocate",
+        d:"Taught developers to build real-time analytics, through workshops such as Zero to Tinybird and use-case examples like real-time anomaly detection.",
+        tags:["Real-time analytics","SQL","Workshops"] },
+,
+      { t:"JSON-to-CSV converter", y:2015, era:"Twitter / Gnip · customer tool",
+        d:"Turned nested Tweet JSON into flat CSV so customers could work with Twitter data in spreadsheets and analysis tools.",
+        tags:["Ruby","JSON","CSV"], repo:GH+"json2csv" },
+      { t:"Geo-query tools", y:2013, era:"Twitter / Gnip · customer tool",
+        d:"Helped customers build location-based queries for filtering Twitter data by place.",
+        tags:["Python","Geospatial","Twitter APIs"], repo:GH+"bounding-boxes" },
+      { t:"Rules migration tools", y:2016, era:"Twitter / Gnip · customer tool",
+        d:"Moved customers' filtering rules between products and API versions so they didn't have to rebuild them by hand.",
+        tags:["Ruby","Migration","Twitter APIs"], repo:GH+"rules-migrator" },
+      { t:"Photo curating tool", era:"Personal project",
+        d:"A local tool for sorting and curating my photo library.",
+        tags:["Python","Local-first"] },
+      { t:"This website", y:2026, era:"Personal project",
+        d:"A static GitHub Pages site, hand-written HTML, CSS and JavaScript with no build step.",
+        tags:["HTML","CSS","GitHub Pages"] }
+    ]}
+];
+
+const WORDS = ["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three","Twenty-four","Twenty-five"];
+const INTRO = {
+  all: "From real-time flood-warning software to Twitter data pipelines to the apps I build for myself in retirement: a history of the code I'm proudest of, grouped the way the work actually flowed.",
+  code: "Just the code: every project here has a public repository you can read, from early Gnip client libraries to this year's Bluesky bots and Streamlit dashboards."
+};
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+STREAMS.forEach(s => s.projects.forEach(p => { p.s = s; }));
+
+const state = { view:"all", order:"stream" };
+const readHash = () => {
+  const h = location.hash.slice(1);
+  state.view = /^code/.test(h) ? "code" : "all";
+  const o = h.replace(/^code-?/,"");
+  state.order = ["newest","oldest"].includes(o) ? o : "stream";
+};
+const writeHash = () => {
+  const parts = [state.view === "code" ? "code" : "", state.order === "stream" ? "" : state.order].filter(Boolean);
+  const h = parts.join("-");
+  history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+};
+
+const DAY = 864e5;
+const yearLabel = p => {
+  if (!p.y) return "";
+  if (p.recent && p.pushed) {
+    const last = new Date(p.pushed);
+    if (Date.now() - last.getTime() <= 365 * DAY && last.getUTCFullYear() > p.y) return `${p.y}–${last.getUTCFullYear()}`;
+  }
+  return String(p.y);
+};
+const card = (p, i, showStream) => {
+  const links = (p.repo ? [["Code", p.repo]] : []).concat(p.links || []);
+  return `<article class="card${p.recent ? " recent" : ""}" id="${slug(p.t)}" style="--c:var(${p.s.c})">
+    <span class="num" aria-label="Number ${i}">${i}</span>
+    ${p.recent ? `<span class="badge">Recent work</span>` : ""}
+    ${showStream ? `<span class="stream-tag">${esc(p.s.name)}</span>` : ""}
+    <h3>${esc(p.t)}</h3>
+    <div class="era">${p.y ? `<span class="yr">${yearLabel(p)}</span> · ` : ""}${esc(p.era)}</div>
+    <p>${esc(p.d)}</p>
+    ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+    <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    ${links.length ? `<div class="links">${links.map(([l,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}</div>` : ""}
+  </article>`;
+};
+
+const render = () => {
+  const keep = p => state.view === "all" || !!p.repo;
+  const streams = STREAMS.map(s => ({ ...s, list: s.projects.filter(keep).sort((a,b) => (b.recent?1:0) - (a.recent?1:0)) })).filter(s => s.list.length);
+  const total = streams.reduce((n,s) => n + s.list.length, 0);
+  const main = document.getElementById("main");
+  let n = 0;
+
+  if (state.order === "stream") {
+    main.innerHTML = streams.map(s => `
+      <section class="band stream" id="${s.id}" style="--c:var(${s.c})" aria-labelledby="${s.id}-h">
+        <div class="in">
+          <div class="head"><h2 id="${s.id}-h">${esc(s.name)}</h2><p>${esc(s.blurb)}</p></div>
+          <div class="grid">${s.list.map(p => card(p, ++n, false)).join("")}</div>
+        </div>
+      </section>`).join("");
+  } else {
+    const all = streams.flatMap(s => s.list);
+    const dir = state.order === "newest" ? -1 : 1;
+    const dated = all.filter(p => p.y).sort((a,b) => dir * (a.y - b.y));
+    const undated = all.filter(p => !p.y);
+    const years = [...new Set(dated.map(p => p.y))];
+    const groups = years.map(y => [String(y), dated.filter(p => p.y === y)]);
+    if (undated.length) groups.push(["Year to come", undated]);
+    main.innerHTML = `<section class="band"><div class="in">${groups.map(([label, list]) => `
+      <div class="year"><h2 class="${label === "Year to come" ? "undated" : ""}">${label}</h2></div>
+      <div class="grid">${list.map(p => card(p, ++n, true)).join("")}</div>`).join("")}</div></section>`;
+  }
+
+  document.getElementById("title").textContent = `${WORDS[total] || total} ${state.view === "code" ? "coding projects" : "projects"}, ${WORDS[streams.length].toLowerCase()} streams of work`;
+  document.getElementById("intro").textContent = INTRO[state.view];
+  document.getElementById("count").textContent = `${total} of ${STREAMS.reduce((n,s) => n + s.projects.length, 0)} projects shown`;
+
+  const legend = document.getElementById("legend");
+  legend.innerHTML = streams.map(s => {
+    const inner = `<i style="background:var(${s.c})"></i><b>${esc(s.name)}</b><span>${s.list.length} project${s.list.length === 1 ? "" : "s"}</span>`;
+    return state.order === "stream" ? `<a href="#${s.id}" data-jump="${s.id}">${inner}</a>` : `<span class="k">${inner}</span>`;
+  }).join("");
+
+  document.getElementById("lately").innerHTML = streams.flatMap(s => s.list.filter(p => p.recent).map(p =>
+    `<a href="#${slug(p.t)}" data-jump="${slug(p.t)}" style="--c:var(${s.c})">${esc(p.t)}</a>`)).join("");
+
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
+  document.querySelectorAll("[data-order]").forEach(b => b.setAttribute("aria-pressed", b.dataset.order === state.order));
+
+  /* River: one tributary per stream, width by project count */
+  const ys = streams.length === 4 ? [40,110,190,260] : streams.map((_, i) => 40 + i * (220 / Math.max(1, streams.length - 1)));
+  const mx = 720, my = 170;
+  let svg = "";
+  streams.forEach((s, i) => {
+    const w = 6 + s.list.length * 3.2, y = ys[i];
+    const d = `M0 ${y} C 260 ${y}, 420 ${y + (my - y) * .35}, ${mx} ${my}`;
+    svg += `<path d="${d}" fill="none" vector-effect="non-scaling-stroke" stroke="var(${s.c})" stroke-width="${w}" stroke-linecap="round" opacity=".9"/>`;
+    svg += `<path class="flow" d="${d}" fill="none" vector-effect="non-scaling-stroke" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>`;
+  });
+  const out = `M${mx} ${my} C 820 ${my}, 900 ${my + 10}, 1000 ${my + 10}`;
+  svg += `<path d="${out}" fill="none" vector-effect="non-scaling-stroke" stroke="#d7eef2" stroke-width="${16 + total * 1.4}" stroke-linecap="round" opacity=".85"/>`;
+  svg += `<path class="flow" d="${out}" fill="none" vector-effect="non-scaling-stroke" stroke="#0d3b45" stroke-opacity=".5" stroke-width="2"/>`;
+  document.getElementById("river").innerHTML = svg;
+};
+
+/* In-page jumps use scrollIntoView so the view/order hash stays intact */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-jump]");
+  if (a) { e.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) { el.scrollIntoView({ block:"start" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } return; }
+  const v = e.target.closest("[data-view]"), o = e.target.closest("[data-order]");
+  if (v) state.view = v.dataset.view;
+  if (o) state.order = o.dataset.order;
+  if (v || o) { writeHash(); render(); }
+});
+addEventListener("hashchange", () => { readHash(); render(); });
+readHash(); render();
+
+/* Live refresh of last-push dates (works on GitHub Pages; silently skipped where blocked) */
+const live = STREAMS.flatMap(s => s.projects).filter(p => p.recent && p.repo && p.repo.startsWith("https://github.com/"));
+Promise.allSettled(live.map(p =>
+  fetch("https://api.github.com/repos/" + p.repo.replace("https://github.com/","")).then(r => r.ok ? r.json() : null)
+    .then(j => { if (j && j.pushed_at) p.pushed = j.pushed_at; })
+)).then(() => render()).catch(() => {});
+}
+</script>
+</body>
+</html>
