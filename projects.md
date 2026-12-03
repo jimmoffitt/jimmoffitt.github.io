@@ -244,7 +244,7 @@ A Direct Message webhook-driven bot on Twitter built to demonstrate the (then ne
 color: teal
 
 ## Enterprise partner engineering
-year: 2012
+year: 2012–2022
 era: Twitter / Gnip · Left Twitter as Staff Partner Engineer
 tags: Twitter APIs, Gnip, Enterprise integration
 topics: Twitter
