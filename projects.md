@@ -125,6 +125,7 @@ tags: Python, AT Protocol, SNOTEL
 topics: Weather, Bluesky
 link: @snowbot.bsky.social | https://bsky.app/profile/snowbot.bsky.social
 
+Snow reports for 110 ski resorts: US, Canada, Europe, Japan, NZ. An experimental bot on a Raspberry Pi, so be patient! Links to trail maps!
 A rebuild of SnowBot for Bluesky, now using raw weather-network data including SNOTEL.
 
 ## Every Effort
@@ -139,20 +140,6 @@ link: Live Streamlit app | https://every-effort.streamlit.app
 
 A custom fitness tracker that combines goals from multiple sports into one measure of effort, built on my Strava activity data. In my case, I use it to track biking, skiing, and swimming. 
 
-## Leaving X
-year: 2024
-era: Personal project
-recent: yes
-repo: https://github.com/jimmoffitt/leaving-x
-pushed: 2026-10-03
-img: images/leaving-x.png
-img focus: center
-tags: Python, AT Protocol, Raspberry Pi
-topics: Bluesky, Twitter
-link: @snowman-ghost.bsky.social | https://bsky.app/profile/snowman-ghost.bsky.social
-
-Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts "on this day" Tweets daily. This only works with a data archive and does not use any of the XTwitter APIs. 
-
 ## Sonic Stats
 year: 2026
 era: Personal project · Streamlit app
@@ -162,7 +149,7 @@ pushed: 2026-11-16
 img: images/sonic-stats.png
 tags: Python, Streamlit, Spotify API
 
-A multi-tab Spotify listening dashboard seeded from my Spotify data export, with incremental sync and an album review queue.
+A personal Spotify listening-history dashboard built with Streamlit. It turns your Spotify Extended Streaming History export into the views that Spotify Wrapped leaves out: how your taste shifts year over year, which artists, albums, and decades dominate, when you actually listen, and deep-dives on any band or group of bands.
 
 ## Postcards photography bots
 year: 2026
@@ -184,12 +171,28 @@ era: Personal project
 recent: yes
 repo: https://github.com/jimmoffitt/bluesky-weather-bot
 pushed: 2026-10-21
-img: https://raw.githubusercontent.com/jimmoffitt/bluesky-weather-bot/main/docs/screenshot_forecast_card.png
+img: images/zipwx.png
 tags: Python, Raspberry Pi, SQLite, AT Protocol
 topics: Weather, Bluesky
 link: @zipwx.bsky.social | https://bsky.app/profile/zipwx.bsky.social
 
 A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.
+
+## Leaving X
+year: 2024
+era: Personal project
+recent: yes
+repo: https://github.com/jimmoffitt/leaving-x
+pushed: 2026-10-03
+img: images/leaving-x.png
+img focus: center
+tags: Python, AT Protocol, Raspberry Pi
+topics: Bluesky, Twitter
+link: @snowman-ghost.bsky.social | https://bsky.app/profile/snowman-ghost.bsky.social
+
+Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts "on this day" Tweets daily. This only works with a data archive and does not use any of the XTwitter APIs. 
+
+
 
 # Weather bots and flood warning
 > Getting the right environmental data to people in time to act on it.
@@ -205,7 +208,7 @@ tags: Real-time data, Hydrology, Early warning
 topics: Weather
 link: DIADvisor Base Station | https://onerain.com/product/diadvisor-base-station/
 
-Joined a start-up focused on installing and monitoring flood warning systems. Developed real-time software, became lead developer for flagship Windows project, then helped build out web version, focusing on UI and API details, while helping in the DBA area.
+Joined a start-up focused on installing and monitoring flood warning systems. Developed real-time software, became lead developer for flagship Windows project, then helped build out web version, focusing on APIs, data exchange, and data storage.
 
 ## SocialFlood 
 year: 2014
@@ -215,7 +218,7 @@ img: https://raw.githubusercontent.com/jimmoffitt/SocialFlood/master/imgs/Social
 tags: Twitter APIs, Flood warning, Crowd-mapping, Disaster response
 topics: Weather, Twitter
 
-After the 2013 Colorado Flood, I explored how Twitter could strengthen flood early-warning systems, work I presented at COP23 and NASA JPL. I was also partner support for PetaJakarta.org, which mapped flooding in Jakarta from residents' Tweets: their technical supporter for integrating the Twitter APIs, and their internal advocate at Twitter, keeping communication flowing between legal, product, and trust and safety.
+After the 2013 Colorado Flood, I explored how Twitter could strengthen flood early-warning systems, work I presented at COP23, NASA JPL, and hydrology conferences. I was also partner support for PetaJakarta.org, which mapped flooding in Jakarta from residents' Tweets: their technical supporter for integrating the Twitter APIs, and their internal advocate at Twitter, keeping communication flowing between legal, product, and trust and safety.
 
 Note: The SocialFlood work earned the 2017 NHWC Innovation Award and the USGS Eugene M. Shoemaker Communications Award.
 
@@ -229,7 +232,7 @@ img focus: 50% 80%
 tags: Twitter DM API, Bots
 topics: Weather, Twitter
 
-A Direct Message bot on Twitter that answered snow and weather questions, using data from SnoCountry.
+A Direct Message webhook-driven bot on Twitter built to demonstrate the (then new) Direct Message and Account Activity APIs. This bot provided users a menu-driven UI for selecting snow report data provided by SnoCountry.
 
 # Moving and shaping data
 > Getting high-volume, real-time data where it needs to go, and the small tools that turn it into something people can use.
