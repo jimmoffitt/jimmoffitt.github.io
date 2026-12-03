@@ -73,8 +73,6 @@ a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-rad
 .card.recent{border:2px solid var(--c);box-shadow:0 8px 24px -14px var(--c)}
 .badge{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--c);color:#0b1d22}
 .card.flash{outline:3px solid var(--c);outline-offset:3px}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-footer a{font-weight:600}
 .legend span.k{display:block;background:var(--river2);padding:16px max(2vw,14px)}
 /* controls */
 .bar{background:var(--card);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
@@ -97,6 +95,10 @@ footer a{font-weight:600}
 .stream-tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .yr{font-weight:600;color:var(--ink)}
 .undated{color:var(--muted)}
+.thumb{display:block;height:120px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--bg);margin-right:44px}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .3s}
+.thumb:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.thumb img{transition:none}}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 footer a{font-weight:600}
 </style>
@@ -136,34 +138,38 @@ footer a{font-weight:600}
 /* =========================================================
    EDIT PROJECTS HERE.
    y:      start year, used for the chronological sort (leave out if unknown)
+   y2:     end year for a fixed range, e.g. y:2016, y2:2022 shows 2016–2022
    pushed: date of the last push to the repo. Recent projects pushed within the
            last 365 days show a range, e.g. 2024–2026. On GitHub Pages this is
            refreshed live from the GitHub API; the value here is the fallback.
    repo:  public repository; projects with a repo appear in "Code only"
    links: other links (demos, Bluesky accounts)
+   img:   optional screenshot URL for the card thumbnail (hidden if it fails to load)
    ========================================================= */
 const GH = "https://github.com/jimmoffitt/";
 const STREAMS = [
   { id:"personal-apps", name:"Personal apps", c:"--s4",
     blurb:"What I've been building over the past year: dashboards and tools for my own life, shared when they're useful to others.",
     projects:[
-      { t:"SnowBot on Bluesky", recent:true, y:2026, era:"Personal project · in progress",
+      { t:"SnowBot on Bluesky", img:"https://raw.githubusercontent.com/jimmoffitt/bluesky-snowbot/main/docs/snowbot_dm_demo.gif", recent:true, y:2026, era:"Personal project · in progress",
         d:"A rebuild of SnowBot for Bluesky, now using raw weather-network data including SNOTEL.",
         tags:["Python","AT Protocol","SNOTEL"], repo:GH+"bluesky-snowbot", pushed:"2026-11-14",
         links:[["@snowbot.bsky.social","https://bsky.app/profile/snowbot.bsky.social"]] },
-      { t:"Every Effort", recent:true, y:2026, era:"Personal project",
+      { t:"Every Effort", img:"https://raw.githubusercontent.com/jimmoffitt/every-effort/main/docs/screenshots/combined_annual.png", recent:true, y:2026, era:"Personal project",
         d:"A custom fitness tracker that combines goals from multiple sports into one measure of effort, built on my Strava activity data. A favorite view: Annual Equity Bike Miles.",
         tags:["Python","Streamlit","Strava API","Fitness goals"], repo:GH+"every-effort", pushed:"2026-12-02",
         links:[["Live demo","https://every-effort.streamlit.app"]] },
       { t:"Leaving X", recent:true, y:2024, era:"Personal project",
         d:"Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts \"on this day\" Tweets daily, and reruns only post what's missing.",
-        tags:["Python","AT Protocol","Raspberry Pi"], repo:GH+"leaving-x", pushed:"2026-10-03" },
-      { t:"Sonic Stats", recent:true, y:2026, era:"Personal project",
+        tags:["Python","AT Protocol","Raspberry Pi"], repo:GH+"leaving-x", pushed:"2026-10-03",
+        links:[["@snowman-ghost.bsky.social","https://bsky.app/profile/snowman-ghost.bsky.social"]] },
+      { t:"Sonic Stats", img:"https://raw.githubusercontent.com/jimmoffitt/sonic-stats/main/docs/screenshots/app-ui.png", recent:true, y:2026, era:"Personal project",
         d:"A multi-tab Spotify listening dashboard seeded from my Spotify data export, with incremental sync and an album review queue.",
         tags:["Python","Streamlit","Spotify API"], repo:GH+"sonic-stats", pushed:"2026-11-16" },
       { t:"Postcards photography bots", recent:true, y:2026, era:"Personal project",
-        d:"Automated photo feeds on Bluesky, built on the Postcards project and running as @SomePostcards and @AtHome-Postcards.",
-        tags:["Python","AT Protocol","Bluesky"], repo:GH+"postcards", pushed:"2026-11-10" },
+        d:"Automated photo feeds on Bluesky, built on the Postcards project and running as two accounts: one for photos from beyond Colorado, one for photos at home.",
+        tags:["Python","AT Protocol","Bluesky"], repo:GH+"postcards", pushed:"2026-11-10",
+        links:[["@somepostcards","https://bsky.app/profile/somepostcards.bsky.social"],["@athome-postcards","https://bsky.app/profile/athome-postcards.bsky.social"]] },
       { t:"Spending tracker", y:2026, era:"Personal project",
         d:"Imports card statements, auto-categorizes transactions with editable rules, and keeps big one-off items out of the monthly picture.",
         tags:["Python","Streamlit","SQLite"] }
@@ -171,20 +177,17 @@ const STREAMS = [
   { id:"weather", name:"Weather bots and flood warning", c:"--s3",
     blurb:"Getting the right environmental data to people in time to act on it.",
     projects:[
-      { t:"Real-time flood-warning software", era:"OneRain · Lead Developer",
+      { t:"Real-time flood-warning software", y:1999, y2:2012, era:"OneRain · Lead Developer",
         d:"Lead developer on real-time software for flood-warning networks.",
         tags:["Real-time data","Hydrology","Early warning"] },
-      { t:"SocialFlood", y:2014, era:"Twitter era · after the 2013 Colorado Flood",
-        d:"Explored how Twitter could strengthen flood early-warning systems after the 2013 Colorado Flood. Presented at COP23 and NASA JPL.",
-        note:"This work earned the 2017 NHWC Innovation Award and the USGS Eugene M. Shoemaker Communications Award.",
-        tags:["Twitter APIs","Flood warning"], repo:GH+"SocialFlood" },
-      { t:"PetaJakarta.org", era:"Twitter · internal advocate",
-        d:"PetaJakarta.org mapped flooding in Jakarta from residents' Tweets. I was the project's internal advocate at Twitter, helping keep communication flowing between legal, product, and trust and safety.",
-        tags:["Crowd-mapping","Disaster response","Cross-team advocacy"] },
-      { t:"Twitter SnowBot (@SnowBotDev)", y:2017, era:"Twitter era",
-        d:"A Direct Message bot that answered snow and weather questions, built as a Twitter developer example with data from SnoCountry.",
+      { t:"SocialFlood and PetaJakarta.org", y:2014, era:"Twitter era · flood warning and partner support", img:"https://raw.githubusercontent.com/jimmoffitt/SocialFlood/master/imgs/SocialFlood.png",
+        d:"After the 2013 Colorado Flood, I explored how Twitter could strengthen flood early-warning systems, work I presented at COP23 and NASA JPL. I was also partner support for PetaJakarta.org, which mapped flooding in Jakarta from residents' Tweets: their technical supporter for integrating the Twitter APIs, and their internal advocate at Twitter, keeping communication flowing between legal, product, and trust and safety.",
+        note:"The SocialFlood work earned the 2017 NHWC Innovation Award and the USGS Eugene M. Shoemaker Communications Award.",
+        tags:["Twitter APIs","Flood warning","Crowd-mapping","Disaster response"], repo:GH+"SocialFlood" },
+      { t:"Twitter SnowBot (@SnowBotDev)", img:"https://raw.githubusercontent.com/twitterdev/SnowBotDev/master/docs/screenshots/snowbot_features.png", y:2017, era:"Twitter era",
+        d:"A Direct Message bot on Twitter that answered snow and weather questions, using data from SnoCountry.",
         tags:["Twitter DM API","Bots"], repo:"https://github.com/twitterdev/SnowBotDev" },
-      { t:"ZipWx weather bot", recent:true, y:2026, era:"Personal project",
+      { t:"ZipWx weather bot", img:"https://raw.githubusercontent.com/jimmoffitt/bluesky-weather-bot/main/docs/screenshot_forecast_card.png", recent:true, y:2026, era:"Personal project",
         d:"A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.",
         tags:["Python","Raspberry Pi","SQLite","AT Protocol"], repo:GH+"bluesky-weather-bot", pushed:"2026-10-21",
         links:[["@zipwx.bsky.social","https://bsky.app/profile/zipwx.bsky.social"]] }
@@ -195,15 +198,16 @@ const STREAMS = [
       { t:"Enterprise partner engineering", y:2012, era:"Twitter / Gnip · Staff Partner Engineer",
         d:"Technical lead for strategic enterprise customers consuming Twitter data at scale, including Salesforce, Google, Apple and Netflix, and support for engineering and product teams at Microsoft, Sprout Social and Sprinklr.",
         tags:["Twitter APIs","Gnip","Enterprise integration"] },
-      { t:"API request-data analysis", era:"Twitter / Gnip",
+      { t:"API request-data analysis", y:2019, era:"Twitter / Gnip",
         d:"Mined API request logs to show who was actually requesting Twitter data. The analysis became foundational to many rounds of contract renewals.",
         tags:["Log analysis","Usage analytics"] },
-      { t:"search-tweets-python", y:2020, era:"Twitter · open-source maintainer",
+      { t:"search-tweets-python", y:2016, y2:2022, era:"Twitter · open-source maintainer",
         d:"A Python client for Twitter's search and count endpoints that grew out of Twitter's data science team. I adopted it and developed the Twitter API v2 version, and it became my most active open-source project at Twitter.",
         tags:["Python","Twitter API v2","Open source"], repo:"https://github.com/xdevplatform/search-tweets-python" },
-      { t:"Developer advocacy at Tinybird", y:2023, era:"Tinybird · Senior Developer Advocate",
-        d:"Taught developers to build real-time analytics, through workshops such as Zero to Tinybird and use-case examples like real-time anomaly detection.",
-        tags:["Real-time analytics","SQL","Workshops"] },
+      { t:"Developer advocacy at Tinybird", y:2023, y2:2024, era:"Tinybird · Senior Developer Advocate",
+        d:"Taught developers to build real-time analytics through workshops (Zero to Tinybird, materialized views, MongoDB change data capture) and example projects such as real-time anomaly detection and a weather data API.",
+        tags:["Real-time analytics","SQL","Workshops"], repo:"https://github.com/tinybirdco/zero-to-tinybird", repoLabel:"Zero to Tinybird",
+        links:[["Anomaly detection","https://github.com/tinybirdco/use-case-real-time-anomaly-detection"],["Materialized views workshop","https://github.com/tinybirdco/materialized-views-workshop"],["MongoDB CDC workshop","https://github.com/tinybirdco/mongodb-cdc-workshop"],["Weather data API","https://github.com/tinybirdco/weather-data-api"]] },
 ,
       { t:"JSON-to-CSV converter", y:2015, era:"Twitter / Gnip · customer tool",
         d:"Turned nested Tweet JSON into flat CSV so customers could work with Twitter data in spreadsheets and analysis tools.",
@@ -213,13 +217,7 @@ const STREAMS = [
         tags:["Python","Geospatial","Twitter APIs"], repo:GH+"bounding-boxes" },
       { t:"Rules migration tools", y:2016, era:"Twitter / Gnip · customer tool",
         d:"Moved customers' filtering rules between products and API versions so they didn't have to rebuild them by hand.",
-        tags:["Ruby","Migration","Twitter APIs"], repo:GH+"rules-migrator" },
-      { t:"Photo curating tool", era:"Personal project",
-        d:"A local tool for sorting and curating my photo library.",
-        tags:["Python","Local-first"] },
-      { t:"This website", y:2026, era:"Personal project",
-        d:"A static GitHub Pages site, hand-written HTML, CSS and JavaScript with no build step.",
-        tags:["HTML","CSS","GitHub Pages"] }
+        tags:["Ruby","Migration","Twitter APIs"], repo:GH+"rules-migrator" }
     ]}
 ];
 
@@ -248,6 +246,7 @@ const writeHash = () => {
 const DAY = 864e5;
 const yearLabel = p => {
   if (!p.y) return "";
+  if (p.y2 && p.y2 > p.y) return `${p.y}–${p.y2}`;
   if (p.recent && p.pushed) {
     const last = new Date(p.pushed);
     if (Date.now() - last.getTime() <= 365 * DAY && last.getUTCFullYear() > p.y) return `${p.y}–${last.getUTCFullYear()}`;
@@ -255,11 +254,12 @@ const yearLabel = p => {
   return String(p.y);
 };
 const card = (p, i, showStream) => {
-  const links = (p.repo ? [["Code", p.repo]] : []).concat(p.links || []);
+  const links = (p.repo ? [[p.repoLabel || "Code", p.repo]] : []).concat(p.links || []);
   return `<article class="card${p.recent ? " recent" : ""}" id="${slug(p.t)}" style="--c:var(${p.s.c})">
     <span class="num" aria-label="Number ${i}">${i}</span>
     ${p.recent ? `<span class="badge">Recent work</span>` : ""}
     ${showStream ? `<span class="stream-tag">${esc(p.s.name)}</span>` : ""}
+    ${p.img ? `<a class="thumb" href="${esc(p.img)}" target="_blank" rel="noopener" aria-label="Screenshot of ${esc(p.t)}"><img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>` : ""}
     <h3>${esc(p.t)}</h3>
     <div class="era">${p.y ? `<span class="yr">${yearLabel(p)}</span> · ` : ""}${esc(p.era)}</div>
     <p>${esc(p.d)}</p>
@@ -291,9 +291,9 @@ const render = () => {
     const undated = all.filter(p => !p.y);
     const years = [...new Set(dated.map(p => p.y))];
     const groups = years.map(y => [String(y), dated.filter(p => p.y === y)]);
-    if (undated.length) groups.push(["Year to come", undated]);
+    if (undated.length) groups.push(["Undated", undated]);
     main.innerHTML = `<section class="band"><div class="in">${groups.map(([label, list]) => `
-      <div class="year"><h2 class="${label === "Year to come" ? "undated" : ""}">${label}</h2></div>
+      <div class="year"><h2 class="${label === "Undated" ? "undated" : ""}">${label}</h2></div>
       <div class="grid">${list.map(p => card(p, ++n, true)).join("")}</div>`).join("")}</div></section>`;
   }
 
