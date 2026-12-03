@@ -65,8 +65,17 @@
                 when there is one (bluesky-snowbot.png, sonic-stats.png),
                 otherwise a short description (flood-software.png).
                 Use .png for screenshots, .gif for animations; add -2, -3
-                for extra images. Thumbnails crop to the top-left, 120px
-                tall, so put the interesting part there.
+                for extra images. Thumbnails are 120px tall and show
+                the top-left of the image unless img focus says otherwise.
+  img focus:    Which part of the screenshot the thumbnail shows:
+                top left (the default), top right, top, center, bottom,
+                or a position like "50% 30%".
+  (several)     Repeat img: to show several screenshots side by side;
+                an img focus / img zoom line applies to the img: line
+                just above it.
+  img zoom:     Magnify the thumbnail toward the focus point, e.g. 2.5
+                to show just the upper-right corner of a big screenshot.
+                Leave it out for no zoom.
                 If the image fails to load, the card simply hides it.
   tags:         Comma-separated labels shown as small pills.
   topics:       Comma-separated cross-cutting topics, e.g. Weather, Bluesky.
@@ -137,6 +146,7 @@ recent: yes
 repo: https://github.com/jimmoffitt/leaving-x
 pushed: 2026-10-03
 img: images/leaving-x.png
+img focus: center
 tags: Python, AT Protocol, Raspberry Pi
 topics: Bluesky, Twitter
 link: @snowman-ghost.bsky.social | https://bsky.app/profile/snowman-ghost.bsky.social
@@ -188,8 +198,12 @@ color: blue
 ## Real-time flood-warning software
 year: 1999–2012
 era: OneRain · Software engineer
+img: images/flood-software.png
+img focus: top right
+img zoom: 2.5
 tags: Real-time data, Hydrology, Early warning
 topics: Weather
+link: DIADvisor Base Station | https://onerain.com/product/diadvisor-base-station/
 
 Joined a start-up focused on installing and monitoring flood warning systems. Developed real-time software, became lead developer for flagship Windows project, then helped build out web version, focusing on UI and API details, while helping in the DBA area.
 
@@ -209,7 +223,9 @@ Note: The SocialFlood work earned the 2017 NHWC Innovation Award and the USGS Eu
 year: 2017
 era: Twitter era
 repo: https://github.com/twitterdev/SnowBotDev
-img: https://raw.githubusercontent.com/twitterdev/SnowBotDev/master/docs/screenshots/snowbot_features.png
+img: images/twitter-snowbot-2.png
+img: images/twitter-snowbot.png
+img focus: 50% 80%
 tags: Twitter DM API, Bots
 topics: Weather, Twitter
 
