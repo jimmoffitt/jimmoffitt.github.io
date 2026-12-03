@@ -240,28 +240,11 @@ color: teal
 
 ## Enterprise partner engineering
 year: 2012
-era: Twitter / Gnip · Staff Partner Engineer
+era: Twitter / Gnip · Left Twitter as Staff Partner Engineer
 tags: Twitter APIs, Gnip, Enterprise integration
 topics: Twitter
 
 Technical lead for strategic enterprise customers consuming Twitter data at scale, including Salesforce, Google, Apple and Netflix, and support for engineering and product teams at Microsoft, Sprout Social and Sprinklr.
-
-## API request-data analysis
-year: 2019
-era: Twitter / Gnip
-tags: Log analysis, Usage analytics
-topics: Twitter
-
-Mined API request logs to show who was actually requesting Twitter data. The analysis became foundational to many rounds of contract renewals.
-
-## search-tweets-python
-year: 2016–2022
-era: Twitter · open-source maintainer
-repo: https://github.com/xdevplatform/search-tweets-python
-tags: Python, Twitter API v2, Open source
-topics: Twitter
-
-A Python client for Twitter's search and count endpoints that grew out of Twitter's data science team. I adopted it and developed the Twitter API v2 version, and it became my most active open-source project at Twitter.
 
 ## Developer advocacy at Tinybird
 year: 2023–2024
@@ -275,6 +258,23 @@ link: MongoDB CDC workshop | https://github.com/tinybirdco/mongodb-cdc-workshop
 link: Weather data API | https://github.com/tinybirdco/weather-data-api
 
 Taught developers to build real-time analytics through workshops (Zero to Tinybird, materialized views, MongoDB change data capture) and example projects such as real-time anomaly detection and a weather data API.
+
+## search-tweets-python
+year: 2016–2022
+era: Twitter · open-source maintainer
+repo: https://github.com/xdevplatform/search-tweets-python
+tags: Python, Twitter API v2, Open source
+topics: Twitter
+
+A Python client for Twitter's search and count endpoints that grew out of Twitter's data science team. I adopted it and developed the Twitter API v2 version, and it became my most active open-source project at Twitter.
+
+## API request-data analysis
+year: 2019
+era: Twitter / Gnip
+tags: Log analysis, Usage analytics
+topics: Twitter
+
+Mined API request logs to show who was actually requesting Twitter data. The analysis became foundational to many rounds of contract renewals.
 
 ## JSON-to-CSV converter
 year: 2015
@@ -301,4 +301,4 @@ repo: https://github.com/jimmoffitt/rules-migrator
 tags: Ruby, Migration, Twitter APIs
 topics: Twitter
 
-Developed a set of tools to help partners migrate their firehose filtering logic to a new version of the Twitter API. Many customers had hundreds of thousands of filters and this tool automated the syntax translation process, generating translated rules and lists of catorgorized exceptions. 
+Developed a set of tools to help partners migrate their firehose filtering logic to a new version of the Twitter API. Many customers had hundreds of thousands of filters and this tool automated the syntax translation process, generating translated rules and lists of categorized exceptions. 
