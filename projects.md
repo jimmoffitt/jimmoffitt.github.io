@@ -273,6 +273,19 @@ topics: Twitter
 
 A Python client for Twitter's search and count endpoints that grew out of Twitter's data science team. I adopted it and developed the Twitter API v2 version, and it became my most active open-source project at Twitter.
 
+## Live golf leaderboard bot
+year: 2019
+era: Twitter · Hack Week project, built with John Demos
+repo: https://github.com/xdevplatform/live-leaderboard
+img: images/live-leaderboard.png
+img focus: center
+link: Tutorial | https://dev.to/twitterdev/building-a-live-leaderboard-on-twitter-49g9
+link: Twitter blog post | https://blog.x.com/en_us/topics/insights/2020/building-a-real-time-golf-leaderboard
+tags: Python, Flask, Account Activity API, Twitter DM API, PostgreSQL, Heroku
+topics: Twitter
+
+A Twitter chatbot built for the Twitter Data Partner Cup, a shotgun-scramble golf tournament in Los Angeles in fall 2019 celebrating Twitter's data partners and their customers. Instead of waiting for scorecards at the end, teams sent each hole's score by Direct Message to @HackerScorer, which ranked all 18 teams in real time and Tweeted a live leaderboard and #BirdieAlerts (80 of them). It worked flawlessly, and it remains our favorite demo project ever.
+
 ## API request-data analysis
 year: 2019
 era: Twitter / Gnip · internal tool
