@@ -1,0 +1,254 @@
+<!--
+=====================================================================
+  HOW THIS FILE WORKS
+=====================================================================
+  This file holds all the content for jimmoffitt.github.io: every
+  section, project, description, link and screenshot. index.html
+  reads it each time the page loads, so to change the site you only
+  edit this file and commit. No build step, no HTML.
+
+  (Everything between these comment markers is ignored by the page,
+  and GitHub hides it when it shows this file formatted.)
+
+  ---------------------------------------------------------------
+  THE BASIC SHAPE
+  ---------------------------------------------------------------
+
+    # Section name
+    > One-line intro for the section
+    color: gold
+
+    ## Project title
+    year: 2026
+    era: Personal project
+    tags: Python, Streamlit
+
+    The description paragraph.
+
+  - A line starting with "# " starts a SECTION.
+  - A line starting with "## " starts a PROJECT inside that section.
+  - Settings (key: value) go on the lines directly under a title.
+  - Then a BLANK LINE, then the description.
+  - A paragraph starting with "Note:" becomes the highlighted line
+    under the description (used for the SocialFlood awards).
+
+  ---------------------------------------------------------------
+  SECTION SETTINGS
+  ---------------------------------------------------------------
+  > text        The section's intro sentence (one line).
+  color:        gold, teal, blue or coral. Colours the section dot,
+                its cards, and its stream in the river picture.
+
+  ---------------------------------------------------------------
+  PROJECT SETTINGS (all optional except era and tags)
+  ---------------------------------------------------------------
+  year:         A single year (2014) or a range (2016–2022).
+                Used for the year label and the Newest/Oldest sort.
+                Leave it out and the project goes under "Undated".
+  era:          The role / context line under the title,
+                e.g. "Twitter / Gnip · customer tool".
+  recent:       yes = "Recent work" badge, a highlighted border, and
+                a shortcut in the "Lately" row at the top of the page.
+  repo:         The project's GitHub URL. Adds a "Code" link, and
+                projects with a repo are the ones shown in the
+                "Code only" view.
+  repo label:   Optional text for the repo link instead of "Code".
+  pushed:       Date of the last push (2026-11-14). For recent
+                projects pushed within the last 365 days, the year
+                shows as a range (e.g. 2024–2026). The live site
+                checks GitHub for the real date on each visit; this
+                value is only the fallback.
+  img:          Screenshot for the card thumbnail. Either a full URL
+                or a path inside this repo, like images/every-effort.png.
+                If the image fails to load, the card simply hides it.
+  tags:         Comma-separated labels shown as small pills.
+  link:         Extra link, written as  Label | URL
+                Repeat the line for more links, e.g.
+                  link: Live demo | https://every-effort.streamlit.app
+                  link: @zipwx.bsky.social | https://bsky.app/profile/zipwx.bsky.social
+
+  ---------------------------------------------------------------
+  TIPS
+  ---------------------------------------------------------------
+  - ORDER: projects appear in the order they're listed here, and the
+    numbers (1, 2, 3...) follow automatically. To move a project, cut
+    and paste its whole block. To move a section, move it with all
+    its projects.
+  - REMOVE a project: delete its block, from "## Title" down to the
+    next "##" or "#". To hide one for a while, wrap the block in
+    comment markers instead.
+  - The page title ("Seventeen projects, three streams of work")
+    counts projects and sections for you.
+  - Keep each description to one paragraph; it reads best on a card.
+  - Setting names aren't case-sensitive; spacing around ":" doesn't
+    matter.
+  - PREVIEW LOCALLY: browsers won't let index.html read this file
+    when opened straight from disk. In this folder, run
+        python3 -m http.server
+    then open http://localhost:8000
+=====================================================================
+-->
+
+# Personal apps
+> What I've been building over the past year: dashboards and tools for my own life, shared when they're useful to others.
+color: gold
+
+## SnowBot on Bluesky
+year: 2026
+era: Personal project · in progress
+recent: yes
+repo: https://github.com/jimmoffitt/bluesky-snowbot
+pushed: 2026-11-14
+img: https://raw.githubusercontent.com/jimmoffitt/bluesky-snowbot/main/docs/snowbot_dm_demo.gif
+tags: Python, AT Protocol, SNOTEL
+link: @snowbot.bsky.social | https://bsky.app/profile/snowbot.bsky.social
+
+A rebuild of SnowBot for Bluesky, now using raw weather-network data including SNOTEL.
+
+## Every Effort
+year: 2026
+era: Personal project
+recent: yes
+repo: https://github.com/jimmoffitt/every-effort
+pushed: 2026-12-02
+img: https://raw.githubusercontent.com/jimmoffitt/every-effort/main/docs/screenshots/combined_annual.png
+tags: Python, Streamlit, Strava API, Fitness goals
+link: Live demo | https://every-effort.streamlit.app
+
+A custom fitness tracker that combines goals from multiple sports into one measure of effort, built on my Strava activity data. In my case, I use it to track biking, skiing, and swimming. 
+
+## Leaving X
+year: 2024
+era: Personal project
+recent: yes
+repo: https://github.com/jimmoffitt/leaving-x
+pushed: 2026-10-03
+tags: Python, AT Protocol, Raspberry Pi
+link: @snowman-ghost.bsky.social | https://bsky.app/profile/snowman-ghost.bsky.social
+
+Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts "on this day" Tweets daily. This only works with a data archive and does not use any of the XTwitter APIs. 
+
+## Sonic Stats
+year: 2026
+era: Personal project
+recent: yes
+repo: https://github.com/jimmoffitt/sonic-stats
+pushed: 2026-11-16
+img: https://raw.githubusercontent.com/jimmoffitt/sonic-stats/main/docs/screenshots/app-ui.png
+tags: Python, Streamlit, Spotify API
+
+A multi-tab Spotify listening dashboard seeded from my Spotify data export, with incremental sync and an album review queue.
+
+## Postcards photography bots
+year: 2026
+era: Personal project
+recent: yes
+repo: https://github.com/jimmoffitt/postcards
+pushed: 2026-11-10
+tags: Python, AT Protocol, Bluesky
+link: @somepostcards | https://bsky.app/profile/somepostcards.bsky.social
+link: @athome-postcards | https://bsky.app/profile/athome-postcards.bsky.social
+
+Automated photo feeds on Bluesky, built on the Postcards project and running as two accounts: one for photos from beyond Colorado, one for photos at home.
+
+## ZipWx weather bot
+year: 2026
+era: Personal project
+recent: yes
+repo: https://github.com/jimmoffitt/bluesky-weather-bot
+pushed: 2026-10-21
+img: https://raw.githubusercontent.com/jimmoffitt/bluesky-weather-bot/main/docs/screenshot_forecast_card.png
+tags: Python, Raspberry Pi, SQLite, AT Protocol
+link: @zipwx.bsky.social | https://bsky.app/profile/zipwx.bsky.social
+
+A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.
+
+## Real-time flood-warning software
+year: 1999–2012
+era: OneRain · Software engineer
+tags: Real-time data, Hydrology, Early warning
+
+Joined a start-up focused on installing and monitoring flood warning systems. Developed real-time software, became lead developer for flagship Windows project, then helped build out web version, focusing on UI and API details, while helping in the DBA area.
+
+## SocialFlood 
+year: 2014
+era: Twitter era · flood warning and partner support
+repo: https://github.com/jimmoffitt/SocialFlood
+img: https://raw.githubusercontent.com/jimmoffitt/SocialFlood/master/imgs/SocialFlood.png
+tags: Twitter APIs, Flood warning, Crowd-mapping, Disaster response
+
+After the 2013 Colorado Flood, I explored how Twitter could strengthen flood early-warning systems, work I presented at COP23 and NASA JPL. I was also partner support for PetaJakarta.org, which mapped flooding in Jakarta from residents' Tweets: their technical supporter for integrating the Twitter APIs, and their internal advocate at Twitter, keeping communication flowing between legal, product, and trust and safety.
+
+Note: The SocialFlood work earned the 2017 NHWC Innovation Award and the USGS Eugene M. Shoemaker Communications Award.
+
+## Twitter SnowBot (@SnowBotDev)
+year: 2017
+era: Twitter era
+repo: https://github.com/twitterdev/SnowBotDev
+img: https://raw.githubusercontent.com/twitterdev/SnowBotDev/master/docs/screenshots/snowbot_features.png
+tags: Twitter DM API, Bots
+
+A Direct Message bot on Twitter that answered snow and weather questions, using data from SnoCountry.
+
+# Moving and shaping data
+> Getting high-volume, real-time data where it needs to go, and the small tools that turn it into something people can use.
+color: teal
+
+## Enterprise partner engineering
+year: 2012
+era: Twitter / Gnip · Staff Partner Engineer
+tags: Twitter APIs, Gnip, Enterprise integration
+
+Technical lead for strategic enterprise customers consuming Twitter data at scale, including Salesforce, Google, Apple and Netflix, and support for engineering and product teams at Microsoft, Sprout Social and Sprinklr.
+
+## API request-data analysis
+year: 2019
+era: Twitter / Gnip
+tags: Log analysis, Usage analytics
+
+Mined API request logs to show who was actually requesting Twitter data. The analysis became foundational to many rounds of contract renewals.
+
+## search-tweets-python
+year: 2016–2022
+era: Twitter · open-source maintainer
+repo: https://github.com/xdevplatform/search-tweets-python
+tags: Python, Twitter API v2, Open source
+
+A Python client for Twitter's search and count endpoints that grew out of Twitter's data science team. I adopted it and developed the Twitter API v2 version, and it became my most active open-source project at Twitter.
+
+## Developer advocacy at Tinybird
+year: 2023–2024
+era: Tinybird · Senior Developer Advocate
+repo: https://github.com/tinybirdco/zero-to-tinybird
+repo label: Zero to Tinybird
+tags: Real-time analytics, SQL, Workshops
+link: Anomaly detection | https://github.com/tinybirdco/use-case-real-time-anomaly-detection
+link: Materialized views workshop | https://github.com/tinybirdco/materialized-views-workshop
+link: MongoDB CDC workshop | https://github.com/tinybirdco/mongodb-cdc-workshop
+link: Weather data API | https://github.com/tinybirdco/weather-data-api
+
+Taught developers to build real-time analytics through workshops (Zero to Tinybird, materialized views, MongoDB change data capture) and example projects such as real-time anomaly detection and a weather data API.
+
+## JSON-to-CSV converter
+year: 2015
+era: Twitter / Gnip · customer tool
+repo: https://github.com/jimmoffitt/json2csv
+tags: Ruby, JSON, CSV
+
+Turned nested Tweet JSON into flat CSV so customers could work with Twitter data in spreadsheets and analysis tools.
+
+## Geo-query tools
+year: 2013
+era: Twitter / Gnip · customer tool
+repo: https://github.com/jimmoffitt/bounding-boxes
+tags: Python, Geospatial, Twitter APIs
+
+Helped customers build location-based queries for filtering Twitter data by place.
+
+## Rules migration tools
+year: 2016
+era: Twitter / Gnip · customer tool
+repo: https://github.com/jimmoffitt/rules-migrator
+tags: Ruby, Migration, Twitter APIs
+
+Developed a set of tools to help partner migrate their firehose filtering logic 
