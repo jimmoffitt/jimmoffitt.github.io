@@ -87,4 +87,4 @@ role: Master of Civil Engineering, Environmental Engineering focus
 
 ## University of Minnesota
 where: Minneapolis, MN
-role: Bachelor of Mechanical Engineering, Mechanical Design and Software Development emphasis
+role: Bachelor of Mechanical Engineering
