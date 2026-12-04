@@ -70,9 +70,22 @@ section.stream{border-top:1px solid var(--line)}
 body.solo .hero,body.solo .bar{display:none}
 .solo-in{max-width:640px}
 /* single-card view shows every image whole, stacked, at full card width */
-body.solo .thumbs{flex-direction:column;margin-right:0}
-body.solo .thumb{flex:none;height:auto;background:var(--card)}
-body.solo .thumb img{width:auto;max-width:100%;height:auto;margin:0 auto;object-fit:contain;transform:none}
+:is(body.solo,.viewer) .thumbs{flex-direction:column;margin-right:0}
+:is(body.solo,.viewer) .thumb{flex:none;height:auto;background:var(--card)}
+:is(body.solo,.viewer) .thumb img{width:auto;max-width:100%;height:auto;margin:0 auto;object-fit:contain;transform:none}
+/* full-card viewer: click a card to open it over the page */
+.grid .card{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.grid .card:hover{transform:translateY(-2px);box-shadow:0 10px 28px -16px light-dark(rgba(16,38,44,.45),rgba(0,0,0,.8))}
+.grid .card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.grid .card{transition:none}.grid .card:hover{transform:none}}
+.viewer{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;overflow:visible;color:var(--ink)}
+.viewer::backdrop{background:rgba(5,18,22,.74)}
+.viewer-body{max-height:calc(100dvh - 32px);overflow:auto;border-radius:12px;overscroll-behavior:contain}
+.viewer .card{box-shadow:0 24px 60px -20px rgba(0,0,0,.6);padding-top:22px}
+.viewer .card h3{font-size:30px}
+.viewer .close{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 26px/1 "Source Sans 3",sans-serif;cursor:pointer}
+.viewer .close:hover{background:var(--bg)}
+.viewer .close:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 .back{display:inline-block;margin-bottom:16px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 0}
 .back:hover{color:var(--ink);text-decoration:underline}
 /* Link text: a deeper shade of the section colour on light cards, so light greens and aquas stay readable */
@@ -150,6 +163,11 @@ a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-rad
 </div>
 
 <main id="main"></main>
+
+<dialog class="viewer" id="viewer" aria-label="Project details">
+  <button type="button" class="close" id="viewer-close" aria-label="Close">×</button>
+  <div class="viewer-body" id="viewer-body"></div>
+</dialog>
 
 <footer class="band closing" id="site-footer"></footer>
 
@@ -238,9 +256,9 @@ const yearLabel = p => {
   }
   return String(p.y);
 };
-const card = (p, i, showStream) => {
+const card = (p, i, showStream, inViewer) => {
   const links = (p.repo ? [[p.repoLabel || "Code", p.repo]] : []).concat(p.links || []);
-  return `<article class="card${p.recent ? " recent" : ""}" id="${slug(p.t)}" style="--c:var(${p.s.c})">
+  return `<article class="card${p.recent ? " recent" : ""}"${inViewer ? "" : ` id="${slug(p.t)}"`} data-card="${slug(p.t)}"${i ? ` tabindex="0" aria-label="${esc(p.t)}: open full card"` : ""} style="--c:var(${p.s.c})">
     ${i ? `<span class="num" aria-label="Number ${i}">${i}</span>` : ""}
     ${p.recent ? `<span class="badge">Recent work</span>` : ""}
     ${showStream ? `<span class="stream-tag">${esc(p.s.name)}</span>` : ""}
@@ -367,8 +385,47 @@ const startSpin = () => { cancelAnimationFrame(coil.raf); if (!still.matches) co
 still.addEventListener?.("change", startSpin);
 startSpin();
 
+/* Full-card viewer: click (or Enter on) a card to open it over the page with full-size images.
+   The address shows ?card=<slug> while open, so it can be copied; Back, Esc, × or the backdrop closes it. */
+const viewer = document.getElementById("viewer"), viewerBody = document.getElementById("viewer-body");
+const pageTitle = document.title;
+let closingFromPop = false;
+const findProject = s => STREAMS.flatMap(x => x.projects).find(q => slug(q.t) === s);
+const openCard = (s, push = true) => {
+  const p = findProject(s);
+  if (!p) return;
+  viewerBody.innerHTML = card(p, 0, true, true);
+  viewerBody.scrollTop = 0;
+  if (!viewer.open) viewer.showModal();
+  document.title = `${p.t} — Jim Moffitt`;
+  if (push) history.pushState({ card: s }, "", `?card=${encodeURIComponent(s)}${location.hash}`);
+};
+viewer.addEventListener("close", () => {
+  document.title = pageTitle;
+  if (!closingFromPop && new URLSearchParams(location.search).get("card")) history.back();
+  closingFromPop = false;
+});
+document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+addEventListener("popstate", () => {
+  if (soloSlug) return;
+  const s = new URLSearchParams(location.search).get("card");
+  if (s) openCard(s, false);
+  else if (viewer.open) { closingFromPop = true; viewer.close(); }
+});
+document.addEventListener("keydown", e => {
+  const c = e.target.closest?.("[data-card]");
+  if (c && e.target === c && (e.key === "Enter" || e.key === " ") && !soloSlug && !c.closest("#viewer")) { e.preventDefault(); openCard(c.dataset.card); }
+});
+
 /* In-page jumps use scrollIntoView so the view/order hash stays intact */
 document.addEventListener("click", e => {
+  const cardEl = e.target.closest("[data-card]");
+  if (cardEl && !soloSlug && !cardEl.closest("#viewer") && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    const thumb = e.target.closest(".thumb");
+    const selecting = String(getSelection?.() || "").length > 0;
+    if (thumb || (!e.target.closest("a,button") && !selecting)) { e.preventDefault(); openCard(cardEl.dataset.card); return; }
+  }
   const sh = e.target.closest("[data-share]");
   if (sh) {
     const url = cardUrl(sh.dataset.share), label = sh.querySelector("span");
