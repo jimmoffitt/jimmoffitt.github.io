@@ -39,8 +39,8 @@
       : `<li><a href="writings.html">Writing<span>posts, docs and tutorials</span></a></li>`;
     foot.innerHTML = `<div class="in">
       <div>
-        <h2>Let's work on something</h2>
-        <p>I'm interested in project-based work: designing and building APIs and helping partners and developers use those APIs. Areas of focus: real-time data streaming, event-driven architectures, early-warning systems, and working with social and weather data.</p>
+        <h2>Have something to prototype?</h2>
+        <p>I'm interested in project-based work. Prototyping, proof-of-concepts, and new product testing are my specialties. APIs, and the partners and developers who rely on them, have been a consistent focus, along with real-time data streaming, event-driven architectures, early-warning systems, and social and weather data.</p>
       </div>
       <ul>
         <li><a href="https://www.linkedin.com/in/jimmoffitt/" target="_blank" rel="noopener">LinkedIn<span>jimmoffitt</span></a></li>
