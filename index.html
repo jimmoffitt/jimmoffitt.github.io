@@ -89,7 +89,7 @@ body.solo .hero,body.solo .bar{display:none}
 .grid .card:hover{transform:translateY(-2px);box-shadow:0 10px 28px -16px light-dark(rgba(16,38,44,.45),rgba(0,0,0,.8))}
 .grid .card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.grid .card{transition:none}.grid .card:hover{transform:none}}
-.viewer{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;overflow:visible;color:var(--ink)}
+.viewer{width:min(960px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;overflow:visible;color:var(--ink)}
 .viewer::backdrop{background:rgba(5,18,22,.74)}
 .viewer-body{max-height:calc(100dvh - 32px);overflow:auto;border-radius:12px;overscroll-behavior:contain}
 .viewer .card{box-shadow:0 24px 60px -20px rgba(0,0,0,.6);padding-top:22px}
@@ -138,7 +138,8 @@ a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-rad
 .stream-tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .yr{font-weight:600;color:var(--ink)}
 .undated{color:var(--muted)}
-.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-right:44px}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-right:44px;position:relative}
+.more-imgs{position:absolute;right:6px;bottom:6px;padding:2px 8px;border-radius:99px;background:rgba(8,42,50,.82);color:#fff;font-size:12.5px;font-weight:600;pointer-events:none}
 .thumb.whole{flex:1 0 100%;height:auto;background:var(--card)}
 .thumb.whole img{height:auto;object-fit:contain}
 .thumb{display:block;flex:1;height:120px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
@@ -216,6 +217,7 @@ const parseProjects = txt => {
       else if (k === "topics") p.topics = v.split(",").map(x => x.trim()).filter(Boolean);
       else if (k === "pushed") p.pushed = v;
       else if (k === "img") p.imgs.push({ src: v });
+      else if (k === "more img") p.imgs.push({ src: v, more: true });
       else if (k === "img focus" && p.imgs.length && /^[a-z0-9.% ]+$/i.test(v)) p.imgs[p.imgs.length - 1].focus = v.toLowerCase();
       else if (k === "img zoom" && p.imgs.length && parseFloat(v) >= 1) p.imgs[p.imgs.length - 1].zoom = parseFloat(v);
       else if (k === "img fit" && p.imgs.length) p.imgs[p.imgs.length - 1].whole = /^whole$/i.test(v);
@@ -268,12 +270,14 @@ const yearLabel = p => {
   return String(p.y);
 };
 const card = (p, i, showStream, inViewer) => {
+  const full = inViewer || !i;   /* viewer and ?card= page: every image, including "more img" ones */
+  const imgs = full ? p.imgs : p.imgs.filter(m => !m.more), extra = p.imgs.length - imgs.length;
   const links = (p.repo ? [[p.repoLabel || "Code", p.repo]] : []).concat(p.links || []);
   return `<article class="card${p.recent ? " recent" : ""}"${inViewer ? "" : ` id="${slug(p.t)}"`} data-card="${slug(p.t)}"${i ? ` tabindex="0" aria-label="${esc(p.t)}: open full card"` : ""} style="--c:var(${p.s.c})">
     ${i ? `<span class="num" aria-label="Number ${i}">${i}</span>` : ""}
     ${p.recent ? `<span class="badge">Recent work</span>` : ""}
     ${showStream ? `<span class="stream-tag">${esc(p.s.name)}</span>` : ""}
-    ${p.imgs.length ? `<div class="thumbs">${p.imgs.map((m, k) => `<a class="thumb${m.whole ? " whole" : ""}" href="${esc(m.src)}" target="_blank" rel="noopener" aria-label="Screenshot${p.imgs.length > 1 ? ` ${k + 1}` : ""} of ${esc(p.t)}"><img src="${esc(m.src)}" alt="" loading="lazy"${m.focus || m.zoom ? ` style="${m.focus ? `object-position:${esc(m.focus)};--f:${esc(m.focus)};` : ""}${m.zoom ? `--z:${m.zoom}` : ""}"` : ""} onerror="const t=this.closest('.thumbs');this.parentNode.remove();if(t&&!t.children.length)t.remove()"></a>`).join("")}</div>` : ""}
+    ${imgs.length ? `<div class="thumbs">${imgs.map((m, k) => `<a class="thumb${m.whole ? " whole" : ""}" href="${esc(m.src)}" target="_blank" rel="noopener" aria-label="Screenshot${imgs.length > 1 ? ` ${k + 1}` : ""} of ${esc(p.t)}"><img src="${esc(m.src)}" alt="" loading="lazy"${m.focus || m.zoom ? ` style="${m.focus ? `object-position:${esc(m.focus)};--f:${esc(m.focus)};` : ""}${m.zoom ? `--z:${m.zoom}` : ""}"` : ""} onerror="const t=this.closest('.thumbs');this.parentNode.remove();if(t&&!t.children.length)t.remove()"></a>`).join("")}${extra ? `<span class="more-imgs" aria-hidden="true">+${extra} more</span>` : ""}</div>` : ""}
     <h3>${esc(p.t)}</h3>
     <div class="era">${p.y ? `<span class="yr">${yearLabel(p)}</span> · ` : ""}${esc(p.era)}</div>
     <p>${esc(p.d)}</p>

@@ -76,6 +76,10 @@
   img zoom:     Magnify the thumbnail toward the focus point, e.g. 2.5
                 to show just the upper-right corner of a big screenshot.
                 Leave it out for no zoom.
+  more img:     An extra screenshot shown only when the card is opened
+                (click a card, or its ?card= link), not on the page.
+                Images there are shown whole and stacked, in file
+                order; the card shows "+N more" on its thumbnails.
   img fit:      "whole" shows that image uncropped on its own full-width
                 row below the others. Use it for wide strips, like a
                 one-line post, that a 120px tile would cut off.
@@ -142,6 +146,8 @@ recent: yes
 repo: https://github.com/jimmoffitt/every-effort
 pushed: 2026-12-02
 img: images/every-effort.png
+img: images/every-effort-2.png
+more img: images/every-effort-3.png
 tags: Python, Streamlit, Strava API, Fitness goals, Dashboard
 link: Live Streamlit app | https://every-effort.streamlit.app
 
@@ -239,6 +245,7 @@ repo: https://github.com/twitterdev/SnowBotDev
 img: images/twitter-snowbot-2.png
 img: images/twitter-snowbot.png
 img focus: 50% 80%
+more img: images/twitter-snowbot-3.png
 tags: Twitter APIs, Bot
 topics: Weather, Twitter, Bot
 
