@@ -147,6 +147,7 @@ repo: https://github.com/jimmoffitt/every-effort
 pushed: 2026-12-02
 img: images/every-effort.png
 img: images/every-effort-2.png
+img fit: whole
 more img: images/every-effort-3.png
 tags: Python, Streamlit, Strava API, Fitness goals, Dashboard
 link: Live Streamlit app | https://every-effort.streamlit.app
