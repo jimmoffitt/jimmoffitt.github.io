@@ -153,6 +153,7 @@ repo: https://github.com/jimmoffitt/sonic-stats
 pushed: 2026-11-16
 img: images/sonic-stats.png
 tags: Python, Streamlit, Spotify API
+link: Live Streamlit app | https://sonic-stats.streamlit.app/
 
 A personal Spotify listening-history dashboard built with Streamlit. It turns your Spotify Extended Streaming History export into the views that Spotify Wrapped leaves out: how your taste shifts year over year, which artists, albums, and decades dominate, when you actually listen, and deep-dives on any band or group of bands.
 
@@ -246,7 +247,7 @@ color: green
 ## Enterprise partner engineering
 year: 2012–2022
 era: Joined Gnip as its first developer advocate and left Twitter as its first Staff Partner Engineer
-tags: Twitter APIs, Gnip, Enterprise integration
+tags: Twitter APIs, Gnip, Enterprise integration, Developer advocacy, Project management, Documentation, Prototyping, Customer relations
 topics: Twitter
 
 Technical lead for strategic enterprise customers consuming Twitter data at scale, including Salesforce, Google, Apple and Netflix, and support for engineering and product teams at Microsoft, Sprout Social and Sprinklr.

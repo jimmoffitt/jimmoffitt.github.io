@@ -69,6 +69,18 @@ section.stream{border-top:1px solid var(--line)}
 .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:6px}
 .links a{font-weight:600;color:var(--lc);text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
 .links a:hover{text-decoration:underline}
+.foot{display:flex;align-items:flex-end;gap:12px;margin-top:auto;padding-top:6px}
+.foot>.links,.foot>.linklist{flex:1;margin:0;padding-top:0}
+.foot>span{flex:1}
+.share{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--muted);font:600 13px "Source Sans 3",sans-serif;cursor:pointer;opacity:.7}
+.share:hover,.share:focus-visible{opacity:1;color:var(--ink)}
+.card:not(:hover):not(:focus-within) .share span{display:none}
+@media(hover:none){.card .share span{display:none}}
+/* single-card view */
+body.solo .hero,body.solo .bar{display:none}
+.solo-in{max-width:460px}
+.back{display:inline-block;margin-bottom:16px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 0}
+.back:hover{color:var(--ink);text-decoration:underline}
 /* Link text: a deeper shade of the section colour on light cards, so light greens and aquas stay readable */
 .card{--lc:light-dark(color-mix(in srgb,var(--c) 50%,#10262c),var(--c))}
 .linklist{list-style:none;margin:auto 0 0;padding:6px 0 0;display:flex;flex-direction:column}
@@ -244,7 +256,7 @@ const yearLabel = p => {
 const card = (p, i, showStream) => {
   const links = (p.repo ? [[p.repoLabel || "Code", p.repo]] : []).concat(p.links || []);
   return `<article class="card${p.recent ? " recent" : ""}" id="${slug(p.t)}" style="--c:var(${p.s.c})">
-    <span class="num" aria-label="Number ${i}">${i}</span>
+    ${i ? `<span class="num" aria-label="Number ${i}">${i}</span>` : ""}
     ${p.recent ? `<span class="badge">Recent work</span>` : ""}
     ${showStream ? `<span class="stream-tag">${esc(p.s.name)}</span>` : ""}
     ${p.imgs.length ? `<div class="thumbs">${p.imgs.map((m, k) => `<a class="thumb${m.whole ? " whole" : ""}" href="${esc(m.src)}" target="_blank" rel="noopener" aria-label="Screenshot${p.imgs.length > 1 ? ` ${k + 1}` : ""} of ${esc(p.t)}"><img src="${esc(m.src)}" alt="" loading="lazy"${m.focus || m.zoom ? ` style="${m.focus ? `object-position:${esc(m.focus)};--f:${esc(m.focus)};` : ""}${m.zoom ? `--z:${m.zoom}` : ""}"` : ""} onerror="const t=this.closest('.thumbs');this.parentNode.remove();if(t&&!t.children.length)t.remove()"></a>`).join("")}</div>` : ""}
@@ -253,13 +265,29 @@ const card = (p, i, showStream) => {
     <p>${esc(p.d)}</p>
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-    ${links.length > 2
+    <div class="foot">${links.length > 2
       ? `<ul class="linklist">${links.map(([l,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a></li>`).join("")}</ul>`
-      : links.length ? `<div class="links">${links.map(([l,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}</div>` : ""}
+      : links.length ? `<div class="links">${links.map(([l,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a>`).join("")}</div>` : "<span></span>"}
+      <button type="button" class="share" data-share="${slug(p.t)}" title="Copy a link to just this card" aria-label="Copy a link to just the ${esc(p.t)} card">🔗<span>Copy link</span></button></div>
   </article>`;
 };
 
+/* Single-card view: ?card=<slug> shows just that card, for sharing */
+const soloSlug = new URLSearchParams(location.search).get("card");
+const cardUrl = s => `${location.origin}${location.pathname}?card=${encodeURIComponent(s)}`;
+const renderSolo = () => {
+  const p = STREAMS.flatMap(s => s.projects).find(q => slug(q.t) === soloSlug);
+  if (!p) return false;
+  document.body.classList.add("solo");
+  document.title = `${p.t} — Jim Moffitt`;
+  document.getElementById("main").innerHTML = `<section class="band"><div class="in solo-in">
+    <a class="back" href="${location.pathname}">← All of Jim Moffitt's projects</a>
+    ${card(p, 0, true)}</div></section>`;
+  return true;
+};
+
 const render = () => {
+  if (soloSlug && renderSolo()) return;
   const keep = p => (state.view === "all" || !!p.repo) && (!state.topic || hasTopic(p, state.topic));
   const streams = STREAMS.map(s => ({ ...s, list: s.projects.filter(keep) })).filter(s => s.list.length);
   const total = streams.reduce((n,s) => n + s.list.length, 0);
@@ -349,13 +377,21 @@ const drawCoil = () => {
   svgEl.innerHTML = back.map(o => seg(o, .45)).join("") + tube + front.map(o => seg(o, .95)).join("");
 };
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const spin = now => { coil.t = -now / 1400; drawCoil(); coil.raf = requestAnimationFrame(spin); };
+const spin = now => { coil.t = -now / 1400; if (!document.body.classList.contains("solo")) drawCoil(); coil.raf = requestAnimationFrame(spin); };
 const startSpin = () => { cancelAnimationFrame(coil.raf); if (!still.matches) coil.raf = requestAnimationFrame(spin); };
 still.addEventListener?.("change", startSpin);
 startSpin();
 
 /* In-page jumps use scrollIntoView so the view/order hash stays intact */
 document.addEventListener("click", e => {
+  const sh = e.target.closest("[data-share]");
+  if (sh) {
+    const url = cardUrl(sh.dataset.share), label = sh.querySelector("span");
+    const done = ok => { label.textContent = ok ? "Copied!" : "Copy failed"; setTimeout(() => label.textContent = "Copy link", 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => { location.href = url; });
+    else location.href = url;
+    return;
+  }
   const a = e.target.closest("[data-jump]");
   if (a) { e.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) { el.scrollIntoView({ block:"start" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } return; }
   const v = e.target.closest("[data-view]"), o = e.target.closest("[data-order]"), t = e.target.closest("[data-topic]");
