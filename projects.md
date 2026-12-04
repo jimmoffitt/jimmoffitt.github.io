@@ -133,6 +133,8 @@ link: @snowbot.bsky.social | https://bsky.app/profile/snowbot.bsky.social
 Snow reports for 110 ski resorts: US, Canada, Europe, Japan, NZ. An experimental bot on a Raspberry Pi, so be patient! Links to trail maps!
 A rebuild of SnowBot for Bluesky, now using raw weather-network data including SNOTEL.
 
+Note: Try it: DM @snowbot.bsky.social a resort name (or "menu") and get back detailed snow and weather data, plus links to trail maps.
+
 ## Every Effort
 year: 2026
 era: Personal project · Streamlit app
@@ -140,7 +142,7 @@ recent: yes
 repo: https://github.com/jimmoffitt/every-effort
 pushed: 2026-12-02
 img: images/every-effort.png
-tags: Python, Streamlit, Strava API, Fitness goals
+tags: Python, Streamlit, Strava API, Fitness goals, Dashboard
 link: Live Streamlit app | https://every-effort.streamlit.app
 
 A custom fitness tracker that combines goals from multiple sports into one measure of effort, built on my Strava activity data. In my case, I use it to track biking, skiing, and swimming. 
@@ -152,7 +154,7 @@ recent: yes
 repo: https://github.com/jimmoffitt/sonic-stats
 pushed: 2026-11-16
 img: images/sonic-stats.png
-tags: Python, Streamlit, Spotify API
+tags: Python, Streamlit, Spotify API, Dashboard
 link: Live Streamlit app | https://sonic-stats.streamlit.app/
 
 A personal Spotify listening-history dashboard built with Streamlit. It turns your Spotify Extended Streaming History export into the views that Spotify Wrapped leaves out: how your taste shifts year over year, which artists, albums, and decades dominate, when you actually listen, and deep-dives on any band or group of bands.
@@ -164,7 +166,7 @@ recent: yes
 repo: https://github.com/jimmoffitt/postcards
 pushed: 2026-11-10
 img: images/postcards.png
-tags: Python, AT Protocol, Bluesky
+tags: Python, AT Protocol, Bluesky, Photography, Raspberry Pi
 topics: Bluesky
 link: @somepostcards | https://bsky.app/profile/somepostcards.bsky.social
 link: @athome-postcards | https://bsky.app/profile/athome-postcards.bsky.social
@@ -183,6 +185,8 @@ topics: Weather, Bluesky
 link: @zipwx.bsky.social | https://bsky.app/profile/zipwx.bsky.social
 
 A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.
+
+Note: Try it: send @zipwx.bsky.social a zip code or town name, in a post or a DM, and get back current weather conditions. Add /forecast or /day for the forecast or the "on this day" history.
 
 ## Leaving X
 year: 2024

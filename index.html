@@ -9,38 +9,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
 <style>
 /* VOICE: a field engineer's logbook — plain, exact, a little proud.
    IDEA: a river-gauge record; four streams of work feeding one channel.
    PICTURE: four tributaries merging into one river, sized by project count.
    COLOUR and TYPE: deep river teal band, white paper, one colour per stream; Barlow Condensed signage + Source Sans 3.
    LAYOUT: hero band with river; stream legend doubles as section nav; numbered cards per stream. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f5f7f7,#0b1d22);--ink:light-dark(#10262c,#e6eef0);--muted:light-dark(#4d6268,#9fb3b8);
-  --card:light-dark(#ffffff,#122a31);--line:light-dark(#d9e2e4,#21404a);
-  --river:#0d3b45;--river2:#082a32;
-  --s1:#3fb6cf;--s2:#e8613f;--s3:#4a86d6;--s4:#c9a227;--s5:#7ccf6b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
-/* hero */
-.hero{background:linear-gradient(180deg,var(--river),var(--river2));color:#eaf4f6;padding-top:clamp(20px,3vw,40px);padding-bottom:0}
-.hero h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+/* base colours, type, header band, top nav and footer live in site.css */
 /* Flat header: title + intro on the left, Lately on the right, river and legend full width */
 @media(min-width:900px){
   .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:56px}
   .hero .in>*{grid-column:1}
-  .hero .lately{grid-column:2;grid-row:1 / span 3;align-self:end;margin-top:0}
+  .hero .lately{grid-column:2;grid-row:2 / span 2;align-self:end;margin-top:0}
   .hero .fig,.hero .legend{grid-column:1 / -1}
 }
-.hero p{max-width:62ch;color:#bcd3d8;margin:14px 0 0;font-size:17px}
-.hero .who{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:20px;color:#8fd3e2;margin-bottom:10px}
 .fig{position:relative;height:clamp(90px,11vw,140px);margin-top:20px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 /* legend / nav */
@@ -115,11 +98,6 @@ a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-rad
 .seg button[aria-pressed=true]{background:light-dark(var(--river),#2f7f8f);color:#fff}
 .seg button:focus-visible{outline:2px solid var(--s1);outline-offset:-3px}
 .count{font-size:14px;color:var(--muted);margin-left:auto}
-.hero .in{position:relative}
-.theme{position:absolute;top:-6px;right:0;font:600 14px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.06);color:#d7eef2;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.theme:hover{background:rgba(255,255,255,.16)}
-.theme:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
-.theme i{font-style:normal;font-size:17px;line-height:1}
 /* chronological */
 .year{display:flex;align-items:baseline;gap:14px;margin:30px 0 14px}
 .year:first-child{margin-top:0}
@@ -136,14 +114,12 @@ a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-rad
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .3s;transform:scale(var(--z,1));transform-origin:var(--f,top left)}
 .thumb:hover img{transform:scale(calc(var(--z,1) * 1.04))}
 @media (prefers-reduced-motion:reduce){.thumb img{transition:none}}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-footer a{font-weight:600}
 </style>
 </head>
-<body>
+<body data-page="projects">
 <header class="band hero">
   <div class="in">
-    <button type="button" class="theme" id="theme"></button>
+    <nav class="topnav" id="topnav" aria-label="Site"></nav>
     <div class="who">Jim Moffitt</div>
     <h1 id="title">Twenty projects, four streams of work</h1>
     <p id="intro">From real-time flood-warning software to Twitter data pipelines to the apps I build for myself these days: a history of the projects I enjoyed the most, grouped the way the work actually flowed.</p>
@@ -168,9 +144,7 @@ footer a{font-weight:600}
 
 <main id="main"></main>
 
-<footer class="band">
-  <div class="in">More on <a href="https://github.com/jimmoffitt">GitHub</a></div>
-</footer>
+<footer class="band closing" id="site-footer"></footer>
 
 <script>
 {
@@ -406,22 +380,6 @@ document.addEventListener("click", e => {
 });
 addEventListener("hashchange", () => { readHash(); render(); });
 
-/* Theme switch: Auto (follow the system) → Light → Dark, remembered per visitor */
-const THEMES = { auto: ["◐", "Auto"], light: ["☀", "Light"], dark: ["☾", "Dark"] };
-const themeBtn = document.getElementById("theme");
-const showTheme = () => {
-  const t = document.documentElement.dataset.theme || "auto", [icon, label] = THEMES[t];
-  themeBtn.innerHTML = `<i aria-hidden="true">${icon}</i>${label}`;
-  themeBtn.setAttribute("aria-label", `Colour theme: ${label}. Click to change.`);
-};
-themeBtn.addEventListener("click", () => {
-  const order = ["auto", "light", "dark"], cur = document.documentElement.dataset.theme || "auto";
-  const next = order[(order.indexOf(cur) + 1) % order.length];
-  if (next === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
-  try { next === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", next); } catch (e) {}
-  showTheme();
-});
-showTheme();
 const liveRefresh = () => {
   const live = STREAMS.flatMap(s => s.projects).filter(p => p.recent && p.repo && p.repo.startsWith("https://github.com/"));
   Promise.allSettled(live.map(p =>
@@ -437,6 +395,7 @@ fetch("projects.md", { cache: "no-cache" })
   });
 }
 </script>
+<script src="site.js"></script>
 </body>
 </html>
 

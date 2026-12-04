@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jim Moffitt — Writing</title>
+<meta name="description" content="Blog posts, articles, tutorials and developer documentation by Jim Moffitt, from Tinybird and The New Stack back through Twitter, Gnip and OneRain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+<style>
+/* Writing page: same header band and footer as the projects page (site.css); content is a dated reading list per era. */
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+.jump a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px}
+.jump a:hover,.jump a:focus-visible{background:rgba(255,255,255,.18)}
+.jump span{color:#a9c4ca;font-weight:400;margin-left:6px}
+section.era{border-top:1px solid var(--line)}
+section.era:first-child{border-top:0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:10px}
+.head h2{font-size:clamp(30px,3.6vw,40px);font-weight:700}
+.head h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:12px;vertical-align:.12em}
+.head p{margin:0;color:var(--muted);max-width:60ch}
+.lede{max-width:72ch;margin:0 0 18px;color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;--lc:light-dark(color-mix(in srgb,var(--c) 50%,#10262c),var(--c))}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px;padding:14px 20px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.when{font:600 15px/1.5 "Barlow Condensed",sans-serif;color:var(--muted);letter-spacing:.02em;padding-top:2px}
+.what h3{font:600 17px/1.35 "Source Sans 3",sans-serif;text-wrap:pretty}
+.what h3 a{color:var(--lc);text-decoration:none}
+.what h3 a:hover{text-decoration:underline}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 0}
+.meta>*+*::before{content:"·";margin:0 7px}
+.meta a{color:var(--muted)}
+.role{font-weight:600;color:var(--ink)}
+.what p{margin:6px 0 0;font-size:15.5px;max-width:72ch}
+@media(max-width:600px){.item{grid-template-columns:1fr;padding:14px 16px}.when:empty{display:none}}
+</style>
+</head>
+<body data-page="writing">
+<header class="band hero">
+  <div class="in">
+    <nav class="topnav" id="topnav" aria-label="Site"></nav>
+    <div class="who"><a href="./">Jim Moffitt</a></div>
+    <h1 id="title">Writing</h1>
+    <p>Writing is probably my preferred way of communicating about technical things. I am a visual learner, and words and pictures help me more quickly understand technical topics. During my career, I have spent a lot of time writing, including my first year at Tinybird and a decade at Gnip/Twitter, where there was always a new product/endpoint to document, and a growing variety of developers to write for.</p>
+    <nav class="jump" id="jump" aria-label="Eras"></nav>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer class="band closing" id="site-footer"></footer>
+
+<script>
+{
+/* Content is loaded from writings.md (same folder). Edit that file, not this one. */
+const COLORS = { gold:"--s4", teal:"--s1", aqua:"--s1", blue:"--s3", coral:"--s2", green:"--s5" };
+const WORDS = ["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three","Twenty-four","Twenty-five","Twenty-six","Twenty-seven","Twenty-eight","Twenty-nine","Thirty","Thirty-one","Thirty-two","Thirty-three","Thirty-four","Thirty-five"];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : "";
+
+const parse = txt => {
+  txt = txt.replace(/<!--[\s\S]*?-->/g, "");
+  const eras = []; let er = null, it = null, inFields = false, para = [];
+  const flush = () => {
+    if (para.length) { const t = para.join(" ").trim(); if (it) it.note = it.note ? it.note + " " + t : t; else if (er) er.lede = er.lede ? er.lede + " " + t : t; }
+    para = [];
+  };
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (line.startsWith("## ") && er) { flush(); it = { t: line.slice(3).trim() }; er.items.push(it); inFields = true; continue; }
+    if (line.startsWith("# ")) { flush(); it = null; er = { name: line.slice(2).trim(), blurb: "", lede: "", c: "--s1", items: [] }; eras.push(er); inFields = true; continue; }
+    if (!line) { flush(); inFields = false; continue; }
+    if (er && !it && line.startsWith(">")) { er.blurb = line.replace(/^>\s*/, ""); continue; }
+    const m = inFields ? line.match(/^([a-z ]+):\s*(.*)$/i) : null;
+    if (m && er) {
+      const k = m[1].trim().toLowerCase(), v = m[2].trim();
+      if (!it) { if (k === "color") er.c = COLORS[v.toLowerCase()] || er.c; continue; }
+      if (["date","where","kind","link","archive","role"].includes(k)) it[k] = v;
+      continue;
+    }
+    para.push(line);
+  }
+  flush();
+  return eras.filter(e => e.items.length);
+};
+
+const when = d => {
+  if (!d) return "";
+  const m = d.match(/^(\d{4})(?:-(\d{2}))?/);
+  return m ? (m[2] ? `${MONTHS[+m[2] - 1]} ${m[1]}` : m[1]) : esc(d);
+};
+
+const item = p => {
+  const live = safeUrl(p.link || ""), arch = safeUrl(p.archive || ""), href = live || arch;
+  const title = href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(p.t)} →</a>` : esc(p.t);
+  const meta = [p.where && `<span>${esc(p.where)}</span>`, p.kind && `<span>${esc(p.kind)}</span>`, p.role && `<span class="role">${esc(p.role)}</span>`,
+    live && arch ? `<a href="${esc(arch)}" target="_blank" rel="noopener">archived copy</a>` : "",
+    !live && arch ? `<span>archived copy</span>` : ""].filter(Boolean).join("");
+  return `<li class="item"><div class="when">${when(p.date)}</div><div class="what"><h3>${title}</h3><div class="meta">${meta}</div>${p.note ? `<p>${esc(p.note)}</p>` : ""}</div></li>`;
+};
+
+fetch("writings.md", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(txt => {
+    const eras = parse(txt), total = eras.reduce((n, e) => n + e.items.length, 0);
+    document.getElementById("title").textContent = `Writing: ${(WORDS[total] || total).toLowerCase()} pieces, ${WORDS[eras.length].toLowerCase()} eras`;
+    document.getElementById("jump").innerHTML = eras.map(e => `<a href="#${slug(e.name)}" style="--c:var(${e.c})">${esc(e.name)}<span>${e.items.length}</span></a>`).join("");
+    document.getElementById("main").innerHTML = eras.map(e => `
+      <section class="band era" id="${slug(e.name)}" style="--c:var(${e.c})" aria-labelledby="${slug(e.name)}-h">
+        <div class="in">
+          <div class="head"><h2 id="${slug(e.name)}-h">${esc(e.name)}</h2><p>${esc(e.blurb)}</p></div>
+          ${e.lede ? `<p class="lede">${esc(e.lede)}</p>` : ""}
+          <ul class="list">${e.items.map(item).join("")}</ul>
+        </div>
+      </section>`).join("");
+  })
+  .catch(() => {
+    document.getElementById("main").innerHTML = `<section class="band"><div class="in"><p>Couldn't load <code>writings.md</code>. If you opened this file directly from your computer, run <code>python3 -m http.server</code> in this folder and open http://localhost:8000/writings.html instead.</p></div></section>`;
+  });
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>

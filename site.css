@@ -1,0 +1,45 @@
+/* Shared by index.html (projects) and writings.html: colours, type, header band, top nav, theme switch, footer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f7f7,#0b1d22);--ink:light-dark(#10262c,#e6eef0);--muted:light-dark(#4d6268,#9fb3b8);
+  --card:light-dark(#ffffff,#122a31);--line:light-dark(#d9e2e4,#21404a);
+  --river:#0d3b45;--river2:#082a32;
+  --s1:#3fb6cf;--s2:#e8613f;--s3:#4a86d6;--s4:#c9a227;--s5:#7ccf6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-radius:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+
+/* header band */
+.hero{background:linear-gradient(180deg,var(--river),var(--river2));color:#eaf4f6;padding-top:clamp(20px,3vw,40px);padding-bottom:0}
+.hero .in{position:relative}
+.hero h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+.hero p{max-width:62ch;color:#bcd3d8;margin:14px 0 0;font-size:17px}
+.hero .who{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:20px;color:#8fd3e2;margin-bottom:10px}
+.hero .who a{text-decoration:none}
+
+/* top nav: page links + theme switch, top right of the header band */
+.topnav{position:absolute;top:-6px;right:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;z-index:2}
+.topnav a,.theme{font:600 14px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.06);color:#d7eef2;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.topnav a:hover,.theme:hover{background:rgba(255,255,255,.16)}
+.topnav a[aria-current=page]{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff}
+.theme:focus-visible,.topnav a:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.theme i{font-style:normal;font-size:17px;line-height:1}
+@media(max-width:560px){.topnav{position:static;justify-content:flex-start;margin-bottom:14px}}
+
+/* closing footer */
+.closing{background:linear-gradient(180deg,var(--river2),var(--river));color:#eaf4f6;margin-top:24px}
+.closing .in{display:grid;gap:22px 56px}
+@media(min-width:900px){.closing .in{grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:end}}
+.closing h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+.closing p{margin:10px 0 0;max-width:62ch;color:#bcd3d8;font-size:17px}
+.closing ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.closing li a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);text-decoration:none;color:#fff;font-weight:600}
+.closing li a:hover,.closing li a:focus-visible{background:rgba(255,255,255,.14)}
+.closing li span{color:#a9c4ca;font-weight:400;font-size:14px;margin-left:auto}
+.closing small{display:block;grid-column:1 / -1;color:#8fa9af;font-size:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
