@@ -126,8 +126,8 @@ pushed: 2026-11-14
 img: images/bluesky-snowbot.png
 img: images/bluesky-snowbot-2.png
 img fit: whole
-tags: Python, AT Protocol, SNOTEL
-topics: Weather, Bluesky
+tags: Python, AT Protocol, SNOTEL, Bot
+topics: Weather, Bluesky, Bot
 link: @snowbot.bsky.social | https://bsky.app/profile/snowbot.bsky.social
 
 Snow reports for 110 ski resorts: US, Canada, Europe, Japan, NZ. An experimental bot on a Raspberry Pi, so be patient! Links to trail maps!
@@ -166,8 +166,8 @@ recent: yes
 repo: https://github.com/jimmoffitt/postcards
 pushed: 2026-11-10
 img: images/postcards.png
-tags: Python, AT Protocol, Bluesky, Photography, Raspberry Pi
-topics: Bluesky
+tags: Python, AT Protocol, Bluesky, Photography, Raspberry Pi, Bot
+topics: Bluesky, Bot
 link: @somepostcards | https://bsky.app/profile/somepostcards.bsky.social
 link: @athome-postcards | https://bsky.app/profile/athome-postcards.bsky.social
 
@@ -180,8 +180,8 @@ recent: yes
 repo: https://github.com/jimmoffitt/bluesky-weather-bot
 pushed: 2026-10-21
 img: images/zipwx.png
-tags: Python, Raspberry Pi, SQLite, AT Protocol
-topics: Weather, Bluesky
+tags: Python, Raspberry Pi, SQLite, AT Protocol, Bot
+topics: Weather, Bluesky, Bot
 link: @zipwx.bsky.social | https://bsky.app/profile/zipwx.bsky.social
 
 A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.
@@ -196,8 +196,8 @@ repo: https://github.com/jimmoffitt/leaving-x
 pushed: 2026-10-03
 img: images/leaving-x.png
 img focus: center
-tags: Python, AT Protocol, Raspberry Pi
-topics: Bluesky, Twitter
+tags: Python, AT Protocol, Raspberry Pi, Bot
+topics: Bluesky, Twitter, Bot
 link: @snowman-ghost.bsky.social | https://bsky.app/profile/snowman-ghost.bsky.social
 
 Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos included, backdating each post to its original Tweet time so the history reads in order. It also reposts "on this day" Tweets daily. This only works with a data archive and does not use any of the X/Twitter APIs. 
@@ -239,8 +239,8 @@ repo: https://github.com/twitterdev/SnowBotDev
 img: images/twitter-snowbot-2.png
 img: images/twitter-snowbot.png
 img focus: 50% 80%
-tags: Twitter DM API, Bots
-topics: Weather, Twitter
+tags: Twitter DM API, Bot
+topics: Weather, Twitter, Bot
 
 A Direct Message webhook-driven bot on Twitter built to demonstrate the (then new) Direct Message and Account Activity APIs. This bot provided users a menu-driven UI for selecting snow report data provided by SnoCountry.
 
@@ -285,8 +285,8 @@ repo: https://github.com/xdevplatform/live-leaderboard
 img: images/live-leaderboard.png
 link: Tutorial | https://dev.to/twitterdev/building-a-live-leaderboard-on-twitter-49g9
 link: Twitter blog post | https://blog.x.com/en_us/topics/insights/2020/building-a-real-time-golf-leaderboard
-tags: Python, Flask, Account Activity API, Twitter DM API, PostgreSQL, Heroku, Hack Week
-topics: Twitter
+tags: Python, Flask, Account Activity API, Twitter DM API, PostgreSQL, Heroku, Hack Week, Bot
+topics: Twitter, Bot
 
 A Twitter chatbot built for the Twitter Data Partner Cup, a shotgun-scramble golf tournament in Los Angeles in fall 2019 celebrating Twitter's data partners and their customers. Instead of waiting for scorecards at the end, teams sent each hole's score by Direct Message to @HackerScorer, which ranked all 18 teams in real time and Tweeted a live leaderboard and #BirdieAlerts (80 of them). It worked flawlessly, and it remains my favorite demo project ever.
 
