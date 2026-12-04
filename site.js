@@ -49,6 +49,7 @@
         <li><a href="https://github.com/jimmoffitt" target="_blank" rel="noopener">GitHub<span>jimmoffitt</span></a></li>
         <li><a href="https://bsky.app/profile/snowman.bsky.social" target="_blank" rel="noopener">Bluesky<span>@snowman.bsky.social</span></a></li>
         <li><a href="https://www.linkedin.com/in/jimmoffitt/" target="_blank" rel="noopener">LinkedIn<span>jimmoffitt</span></a></li>
+        <li class="gone"><a href="./?card=leaving-x" aria-label="Twitter, @snowman: crossed out, I left. See the Leaving X project." title="Never again. See the Leaving X project."><s>Twitter</s><span><s>@snowman</s></span></a></li>
         ${other}
       </ul>
       <small>Jim Moffitt</small>

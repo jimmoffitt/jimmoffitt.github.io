@@ -42,4 +42,7 @@ h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.
 .closing li a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);text-decoration:none;color:#fff;font-weight:600}
 .closing li a:hover,.closing li a:focus-visible{background:rgba(255,255,255,.14)}
 .closing li span{color:#a9c4ca;font-weight:400;font-size:14px;margin-left:auto}
+.closing li.gone a{background:none;border-style:dashed;color:#a9c4ca}
+.closing li.gone a:hover,.closing li.gone a:focus-visible{background:rgba(255,255,255,.08)}
+.closing li.gone s{text-decoration-thickness:2px;text-decoration-color:var(--s2)}
 .closing small{display:block;grid-column:1 / -1;color:#8fa9af;font-size:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
