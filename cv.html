@@ -46,6 +46,7 @@ section.cv>.in{display:grid;gap:10px 48px}
 .entry ul.pts li{margin:4px 0;max-width:80ch}
 .entry p{margin:10px 0 0;max-width:80ch}
 .entry a{color:var(--lc)}
+.entry blockquote{margin:10px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--s1);color:var(--muted);font-style:italic;max-width:80ch}
 .related{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;font-size:14px;color:var(--muted)}
 .related a{display:inline-flex;align-items:center;min-height:30px;padding:2px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600}
 .related a:hover{border-color:var(--s1)}
@@ -62,6 +63,7 @@ section.cv>.in{display:grid;gap:10px 48px}
   section.cv>.in{grid-template-columns:120pt 1fr}
   .entry{border:0;padding:4pt 0;break-inside:avoid;background:none}
   .entry a{color:#000}
+  .entry blockquote{color:#333;border-left-color:#999}
 }
 </style>
 </head>
@@ -106,8 +108,8 @@ const parse = txt => {
     const line = raw.trim();
     if (!line) { inFields = false; continue; }
     if (line.startsWith("# ")) { sec = { name: line.slice(2).trim(), intro: "", items: [] }; out.sections.push(sec); it = null; continue; }
-    if (line.startsWith("## ") && sec) { it = { t: line.slice(3).trim(), roles: [], cards: [], pts: [], paras: [] }; sec.items.push(it); inFields = true; continue; }
-    if (line.startsWith(">")) { const v = line.replace(/^>\s*/, ""); if (!sec) out.summary = v; else if (!it) sec.intro = v; continue; }
+    if (line.startsWith("## ") && sec) { it = { t: line.slice(3).trim(), roles: [], cards: [], pts: [], paras: [], quotes: [] }; sec.items.push(it); inFields = true; continue; }
+    if (line.startsWith(">")) { const v = line.replace(/^>\s*/, ""); if (!sec) out.summary = v; else if (!it) sec.intro = v; else it.quotes.push(v); continue; }
     const m = inFields && it ? line.match(/^(where|role|year|cards):\s*(.*)$/i) : null;
     if (m) {
       const k = m[1].toLowerCase(), v = m[2].trim();
@@ -133,6 +135,7 @@ const entry = (p, titles) => {
     ${p.roles.length ? `<ul class="roles">${p.roles.map(r => `<li>${esc(r.title)}${r.years ? `<span>${esc(r.years)}</span>` : ""}</li>`).join("")}</ul>` : ""}
     ${p.pts.length ? `<ul class="pts">${p.pts.map(x => `<li>${inline(x)}</li>`).join("")}</ul>` : ""}
     ${p.paras.map(x => `<p>${inline(x)}</p>`).join("")}
+    ${p.quotes.map(x => `<blockquote>${inline(x)}</blockquote>`).join("")}
     ${cards.length ? `<div class="related">Related projects: ${cards.map(s => `<a href="./?card=${esc(s)}">${esc(titles[s])}</a>`).join("")}</div>` : ""}
   </article>`;
 };

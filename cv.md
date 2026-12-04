@@ -16,6 +16,7 @@
 
   - Bullet           A bullet point. [text](url) makes a link.
   Plain lines        A short paragraph.
+  > line (in entry)  A quotation, e.g. an award's official description.
 
   The very first "> " line in the file (before any section) is the summary
   under the name at the top of the page.
@@ -69,6 +70,8 @@ year: 2017
 cards: socialflood
 
 - For integrating Twitter into flood-warning systems.
+
+> “Awarded to an individual or organization that has developed an innovative product or program improvement that has exceptionally benefited the hydrologic warning profession.”
 
 ## USGS Eugene M. Shoemaker Communications Award
 year: 2017
