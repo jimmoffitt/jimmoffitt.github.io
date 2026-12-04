@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My CV</title>
+<meta name="description" content="CV of Jim Moffitt: developer advocate and partner engineer at Tinybird, Twitter and Gnip; before that, flood-warning software at OneRain.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jim Moffitt">
+<meta property="og:title" content="My CV">
+<meta property="og:description" content="Developer advocate and partner engineer at Tinybird, Twitter and Gnip; before that, flood-warning software at OneRain.">
+<meta property="og:url" content="https://jimmoffitt.github.io/cv.html">
+<meta property="og:image" content="https://jimmoffitt.github.io/images/og-cv.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CV of Jim Moffitt: experience, awards and education.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jimmoffitt.github.io/cv.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=4">
+<style>
+/* CV page: same header band and footer as the other pages (site.css); content comes from cv.md. */
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hero h1{font-size:clamp(38px,5vw,56px)}
+.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.contact a,.contact button{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.contact a:hover,.contact button:hover,.contact a:focus-visible,.contact button:focus-visible{background:rgba(255,255,255,.18)}
+.contact button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+section.cv{border-top:1px solid var(--line);--c:var(--s1)}
+section.cv:first-child{border-top:0}
+section.cv>.in{display:grid;gap:10px 48px}
+@media(min-width:900px){section.cv>.in{grid-template-columns:220px minmax(0,1fr)}}
+.cv h2{font-size:clamp(30px,3.6vw,40px);font-weight:700}
+.cv .intro{margin:6px 0 0;color:var(--muted)}
+.entries{display:grid;gap:14px}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;--lc:light-dark(color-mix(in srgb,var(--s1) 45%,#10262c),var(--s1))}
+.entry h3{font-size:26px;font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.entry h3 small{font:400 15px "Source Sans 3",sans-serif;color:var(--muted)}
+.roles{list-style:none;margin:6px 0 0;padding:0}
+.roles li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:600}
+.roles span{font:600 16px "Barlow Condensed",sans-serif;color:var(--muted);letter-spacing:.02em}
+.entry ul.pts{margin:10px 0 0;padding-left:20px}
+.entry ul.pts li{margin:4px 0;max-width:80ch}
+.entry p{margin:10px 0 0;max-width:80ch}
+.entry a{color:var(--lc)}
+.related{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;font-size:14px;color:var(--muted)}
+.related a{display:inline-flex;align-items:center;min-height:30px;padding:2px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--s1)}
+/* printing / Save as PDF: plain, light, no page chrome */
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff;color:#000;font-size:11pt}
+  .topnav,.contact button,.closing,.related{display:none!important}
+  .hero{background:none;color:#000;padding:0 0 8pt}
+  .hero p,.hero .who{color:#333}
+  .contact{margin-top:6pt}
+  .contact a{background:none;border:0;color:#000;padding:0 12pt 0 0;min-height:0}
+  .band{padding:8pt 0}
+  section.cv>.in{grid-template-columns:120pt 1fr}
+  .entry{border:0;padding:4pt 0;break-inside:avoid;background:none}
+  .entry a{color:#000}
+}
+</style>
+</head>
+<body data-page="cv">
+<header class="band hero">
+  <div class="in">
+    <nav class="topnav" id="topnav" aria-label="Site"></nav>
+    <div class="who">Curriculum vitae</div>
+    <h1>Jim Moffitt</h1>
+    <p id="summary"></p>
+    <div class="contact">
+      <a href="https://www.linkedin.com/in/jimmoffitt/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/jimmoffitt" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://bsky.app/profile/snowman.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+      <a href="writings.html">Writing</a>
+      <button type="button" id="print">Print or save as PDF</button>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer class="band closing" id="site-footer"></footer>
+
+<script>
+{
+/* Content is loaded from cv.md (same folder). Edit that file, not this one. */
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const safeUrl = u => /^(https?:\/\/|[\w.-]+\.html(#[\w-]*)?$|#|\.\/)/i.test(u) ? u : "";
+/* [text](url) links inside escaped text; outside links open in a new tab */
+const inline = s => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
+  u = safeUrl(u.replace(/&amp;/g, "&"));
+  if (!u) return t;
+  return `<a href="${esc(u)}"${/^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
+});
+
+const parse = txt => {
+  txt = txt.replace(/<!--[\s\S]*?-->/g, "");
+  const out = { summary: "", sections: [] }; let sec = null, it = null, inFields = false;
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) { inFields = false; continue; }
+    if (line.startsWith("# ")) { sec = { name: line.slice(2).trim(), intro: "", items: [] }; out.sections.push(sec); it = null; continue; }
+    if (line.startsWith("## ") && sec) { it = { t: line.slice(3).trim(), roles: [], cards: [], pts: [], paras: [] }; sec.items.push(it); inFields = true; continue; }
+    if (line.startsWith(">")) { const v = line.replace(/^>\s*/, ""); if (!sec) out.summary = v; else if (!it) sec.intro = v; continue; }
+    const m = inFields && it ? line.match(/^(where|role|year|cards):\s*(.*)$/i) : null;
+    if (m) {
+      const k = m[1].toLowerCase(), v = m[2].trim();
+      if (k === "role") { const [title, years] = v.split("|").map(x => x.trim()); it.roles.push({ title, years: years || "" }); }
+      else if (k === "cards") it.cards = v.split(",").map(x => x.trim()).filter(Boolean);
+      else it[k] = v;
+      continue;
+    }
+    if (!it) continue;
+    if (/^[-*] /.test(line)) it.pts.push(line.slice(2).trim()); else it.paras.push(line);
+  }
+  out.sections = out.sections.filter(s => s.items.length);
+  return out;
+};
+
+/* card titles come from projects.md, so related-project links stay in sync with the cards */
+const cardTitles = txt => Object.fromEntries((txt.match(/^## .+$/gm) || []).map(l => { const t = l.slice(3).trim(); return [slug(t), t]; }));
+
+const entry = (p, titles) => {
+  const cards = p.cards.filter(s => { if (!titles[s]) console.warn(`cv.md: no project card "${s}"`); return titles[s]; });
+  return `<article class="entry">
+    <h3>${esc(p.t)}${p.where ? ` <small>${esc(p.where)}</small>` : ""}${p.year ? ` <small>${esc(p.year)}</small>` : ""}</h3>
+    ${p.roles.length ? `<ul class="roles">${p.roles.map(r => `<li>${esc(r.title)}${r.years ? `<span>${esc(r.years)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+    ${p.pts.length ? `<ul class="pts">${p.pts.map(x => `<li>${inline(x)}</li>`).join("")}</ul>` : ""}
+    ${p.paras.map(x => `<p>${inline(x)}</p>`).join("")}
+    ${cards.length ? `<div class="related">Related projects: ${cards.map(s => `<a href="./?card=${esc(s)}">${esc(titles[s])}</a>`).join("")}</div>` : ""}
+  </article>`;
+};
+
+document.getElementById("print").addEventListener("click", () => print());
+
+Promise.all([
+  fetch("cv.md", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }),
+  fetch("projects.md", { cache: "no-cache" }).then(r => r.ok ? r.text() : "").catch(() => "")
+]).then(([txt, projects]) => {
+  const cv = parse(txt), titles = cardTitles(projects);
+  document.getElementById("summary").textContent = cv.summary;
+  document.getElementById("main").innerHTML = cv.sections.map(s => `
+    <section class="band cv" id="${slug(s.name)}" aria-labelledby="${slug(s.name)}-h">
+      <div class="in">
+        <div><h2 id="${slug(s.name)}-h">${esc(s.name)}</h2>${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}</div>
+        <div class="entries">${s.items.map(p => entry(p, titles)).join("")}</div>
+      </div>
+    </section>`).join("");
+}).catch(() => {
+  document.getElementById("main").innerHTML = `<section class="band"><div class="in"><p>Couldn't load <code>cv.md</code>. If you opened this file directly from your computer, run <code>python3 -m http.server</code> in this folder and open http://localhost:8000/cv.html instead.</p></div></section>`;
+});
+}
+</script>
+<script src="site.js?v=4"></script>
+</body>
+</html>

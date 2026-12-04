@@ -1,7 +1,7 @@
 /* Shared by index.html and writings.html: the top nav (page links + theme switch) and the closing footer.
    Edit the links here once and both pages pick them up. */
 {
-  const page = document.body.dataset.page;   /* "projects" or "writing" */
+  const page = document.body.dataset.page;   /* "projects", "writing" or "cv" */
 
   /* ---- top nav ---- */
   const nav = document.getElementById("topnav");
@@ -9,6 +9,7 @@
     nav.innerHTML = `
       <a href="./"${page === "projects" ? ' aria-current="page"' : ""}>Projects</a>
       <a href="writings.html"${page === "writing" ? ' aria-current="page"' : ""}>Writing</a>
+      <a href="cv.html"${page === "cv" ? ' aria-current="page"' : ""}>CV</a>
       <button type="button" class="theme" id="theme"></button>`;
   }
 
@@ -34,9 +35,11 @@
   /* ---- closing footer ---- */
   const foot = document.getElementById("site-footer");
   if (foot) {
-    const other = page === "writing"
-      ? `<li><a href="./">Projects<span>the full project history</span></a></li>`
-      : `<li><a href="writings.html">Writing<span>posts, docs and tutorials</span></a></li>`;
+    const pages = [
+      ["projects", "./", "Projects", "the full project history"],
+      ["writing", "writings.html", "Writing", "posts, docs and tutorials"],
+      ["cv", "cv.html", "CV", "experience, awards, education"]];
+    const other = pages.filter(([id]) => id !== page).map(([, href, name, note]) => `<li><a href="${href}">${name}<span>${note}</span></a></li>`).join("");
     foot.innerHTML = `<div class="in">
       <div>
         <h2>Let's build something</h2>

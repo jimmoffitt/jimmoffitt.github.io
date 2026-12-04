@@ -257,7 +257,7 @@ A Direct Message webhook-driven bot on Twitter built to demonstrate the (then ne
 color: green
 
 ## Enterprise partner engineering
-year: 2012–2022
+year: 2012–2023
 era: Joined Gnip as its first developer advocate and left Twitter as its first Staff Partner Engineer
 tags: Twitter APIs, Gnip, Enterprise integration, Developer advocacy, Project management, Documentation, Prototyping, Customer relations
 topics: Twitter
