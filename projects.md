@@ -225,7 +225,7 @@ year: 2014
 era: Twitter era · flood warning and partner support
 repo: https://github.com/jimmoffitt/SocialFlood
 img: https://raw.githubusercontent.com/jimmoffitt/SocialFlood/master/imgs/SocialFlood.png
-tags: Twitter APIs, Flood warning, Crowd-mapping, Disaster response
+tags: Twitter APIs, Early warning, Crowd-mapping, Disaster response
 topics: Weather, Twitter
 
 After the 2013 Colorado Flood, I explored how Twitter could strengthen flood early-warning systems, work I presented at COP23, NASA JPL, and hydrology conferences. I was also partner support for PetaJakarta.org, which mapped flooding in Jakarta from residents' Tweets: their technical supporter for integrating the Twitter APIs, and their internal advocate at Twitter, keeping communication flowing between legal, product, and trust and safety.
@@ -239,7 +239,7 @@ repo: https://github.com/twitterdev/SnowBotDev
 img: images/twitter-snowbot-2.png
 img: images/twitter-snowbot.png
 img focus: 50% 80%
-tags: Twitter DM API, Bot
+tags: Twitter APIs, Bot
 topics: Weather, Twitter, Bot
 
 A Direct Message webhook-driven bot on Twitter built to demonstrate the (then new) Direct Message and Account Activity APIs. This bot provided users a menu-driven UI for selecting snow report data provided by SnoCountry.
@@ -285,7 +285,7 @@ repo: https://github.com/xdevplatform/live-leaderboard
 img: images/live-leaderboard.png
 link: Tutorial | https://dev.to/twitterdev/building-a-live-leaderboard-on-twitter-49g9
 link: Twitter blog post | https://blog.x.com/en_us/topics/insights/2020/building-a-real-time-golf-leaderboard
-tags: Python, Flask, Account Activity API, Twitter DM API, PostgreSQL, Heroku, Hack Week, Bot
+tags: Python, Flask, Twitter APIs, PostgreSQL, Heroku, Hack Week, Bot
 topics: Twitter, Bot
 
 A Twitter chatbot built for the Twitter Data Partner Cup, a shotgun-scramble golf tournament in Los Angeles in fall 2019 celebrating Twitter's data partners and their customers. Instead of waiting for scorecards at the end, teams sent each hole's score by Direct Message to @HackerScorer, which ranked all 18 teams in real time and Tweeted a live leaderboard and #BirdieAlerts (80 of them). It worked flawlessly, and it remains my favorite demo project ever.
