@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: a field engineer's logbook — plain, exact, a little proud.
    IDEA: a river-gauge record; four streams of work feeding one channel.
@@ -95,9 +96,14 @@ a:focus-visible{outline:2px solid var(--c,#3fb6cf);outline-offset:2px;border-rad
 .seg div{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed=true]{background:var(--river);color:#fff}
+.seg button[aria-pressed=true]{background:light-dark(var(--river),#2f7f8f);color:#fff}
 .seg button:focus-visible{outline:2px solid var(--s1);outline-offset:-3px}
 .count{font-size:14px;color:var(--muted);margin-left:auto}
+.hero .in{position:relative}
+.theme{position:absolute;top:-6px;right:0;font:600 14px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.06);color:#d7eef2;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.theme:hover{background:rgba(255,255,255,.16)}
+.theme:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.theme i{font-style:normal;font-size:17px;line-height:1}
 /* chronological */
 .year{display:flex;align-items:baseline;gap:14px;margin:30px 0 14px}
 .year:first-child{margin-top:0}
@@ -121,6 +127,7 @@ footer a{font-weight:600}
 <body>
 <header class="band hero">
   <div class="in">
+    <button type="button" class="theme" id="theme"></button>
     <div class="who">Jim Moffitt</div>
     <h1 id="title">Twenty projects, four streams of work</h1>
     <p id="intro">From real-time flood-warning software to Twitter data pipelines to the apps I build for myself these days: a history of the projects I enjoyed the most, grouped the way the work actually flowed.</p>
@@ -358,6 +365,23 @@ document.addEventListener("click", e => {
   if (v || o || t) { writeHash(); render(); }
 });
 addEventListener("hashchange", () => { readHash(); render(); });
+
+/* Theme switch: Auto (follow the system) → Light → Dark, remembered per visitor */
+const THEMES = { auto: ["◐", "Auto"], light: ["☀", "Light"], dark: ["☾", "Dark"] };
+const themeBtn = document.getElementById("theme");
+const showTheme = () => {
+  const t = document.documentElement.dataset.theme || "auto", [icon, label] = THEMES[t];
+  themeBtn.innerHTML = `<i aria-hidden="true">${icon}</i>${label}`;
+  themeBtn.setAttribute("aria-label", `Colour theme: ${label}. Click to change.`);
+};
+themeBtn.addEventListener("click", () => {
+  const order = ["auto", "light", "dark"], cur = document.documentElement.dataset.theme || "auto";
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  if (next === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
+  try { next === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", next); } catch (e) {}
+  showTheme();
+});
+showTheme();
 const liveRefresh = () => {
   const live = STREAMS.flatMap(s => s.projects).filter(p => p.recent && p.repo && p.repo.startsWith("https://github.com/"));
   Promise.allSettled(live.map(p =>
