@@ -46,9 +46,9 @@
         <p>I'm interested in project-based work. Prototyping, proof-of-concepts, and new product mentoring and testing are my specialties. APIs, and the partners and developers who rely on them, have been a consistent career focus, along with real-time data streaming, event-driven architectures, early-warning systems, and building with weather and social data.</p>
       </div>
       <ul>
-        <li><a href="https://www.linkedin.com/in/jimmoffitt/" target="_blank" rel="noopener">LinkedIn<span>jimmoffitt</span></a></li>
-        <li><a href="https://bsky.app/profile/snowman.bsky.social" target="_blank" rel="noopener">Bluesky<span>@snowman.bsky.social</span></a></li>
         <li><a href="https://github.com/jimmoffitt" target="_blank" rel="noopener">GitHub<span>jimmoffitt</span></a></li>
+        <li><a href="https://bsky.app/profile/snowman.bsky.social" target="_blank" rel="noopener">Bluesky<span>@snowman.bsky.social</span></a></li>
+        <li><a href="https://www.linkedin.com/in/jimmoffitt/" target="_blank" rel="noopener">LinkedIn<span>jimmoffitt</span></a></li>
         ${other}
       </ul>
       <small>Jim Moffitt</small>
