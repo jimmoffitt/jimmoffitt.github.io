@@ -34,7 +34,13 @@
 .legend b{display:block;font:600 19px/1.15 "Barlow Condensed",sans-serif;color:#fff}
 .legend span{font-size:14px;color:#a9c4ca}
 .legend i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-bottom:8px}
-@media(max-width:820px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* phones: keep one column per stream, just more compact */
+@media(max-width:820px){
+  .legend a,.legend span.k{padding:10px 10px 12px}
+  .legend b{font-size:16px;line-height:1.1}
+  .legend span{font-size:13px}
+  .legend i{width:18px;height:4px;margin-bottom:6px}
+}
 /* sections */
 section.stream{border-top:1px solid var(--line)}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:22px}
