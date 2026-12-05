@@ -180,21 +180,6 @@ link: @athome-postcards | https://bsky.app/profile/athome-postcards.bsky.social
 
 Automated photo feeds on Bluesky, built on the Postcards project and running as two accounts: one for photos from beyond Colorado, one for photos at home.
 
-## ZipWx weather bot
-year: 2026
-era: Personal project
-recent: yes
-repo: https://github.com/jimmoffitt/bluesky-weather-bot
-pushed: 2026-10-21
-img: images/zipwx.png
-tags: Python, Raspberry Pi, SQLite, AT Protocol, Bot
-topics: Weather, Bluesky, Bot
-link: @zipwx.bsky.social | https://bsky.app/profile/zipwx.bsky.social
-
-A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.
-
-Note: Try it: send @zipwx.bsky.social a zip code or town name, in a post or a DM, and get back current weather conditions. Add /forecast or /day for the forecast or the "on this day" history.
-
 ## Leaving X
 year: 2024
 era: Personal project
@@ -215,18 +200,6 @@ Moves a downloaded Twitter/X archive to Bluesky, photos, GIFs and videos include
 > Getting the right environmental data to people in time to act on it.
 color: blue
 
-## Real-time flood-warning software
-year: 1999–2012
-era: OneRain · Software engineer
-img: images/flood-software.png
-img focus: top right
-img zoom: 2.5
-tags: Real-time data, Hydrology, Early warning
-topics: Weather
-link: DIADvisor Base Station | https://onerain.com/product/diadvisor-base-station/
-
-Joined a start-up focused on installing and monitoring flood warning systems. Developed real-time software, became lead developer for flagship Windows project, then helped build out web version, focusing on APIs, data exchange, and data storage.
-
 ## SocialFlood 
 year: 2014
 era: Twitter era · flood warning and partner support
@@ -238,6 +211,21 @@ topics: Weather, Twitter
 After the 2013 Colorado Flood, I explored how Twitter could strengthen flood early-warning systems, work I presented at COP23, NASA JPL, and hydrology conferences. I was also partner support for PetaJakarta.org, which mapped flooding in Jakarta from residents' Tweets: their technical supporter for integrating the Twitter APIs, and their internal advocate at Twitter, keeping communication flowing between legal, product, and trust and safety.
 
 Note: The SocialFlood work earned the 2017 NHWC Innovation Award and the USGS Eugene M. Shoemaker Communications Award.
+
+## ZipWx weather bot
+year: 2026
+era: Personal project
+recent: yes
+repo: https://github.com/jimmoffitt/bluesky-weather-bot
+pushed: 2026-10-21
+img: images/zipwx.png
+tags: Python, Raspberry Pi, SQLite, AT Protocol, Bot
+topics: Weather, Bluesky, Bot
+link: @zipwx.bsky.social | https://bsky.app/profile/zipwx.bsky.social
+
+A Python bot on a Raspberry Pi that answers weather lookups on Bluesky, with DM-based alarm rules stored in SQLite and a firehose/polling architecture.
+
+Note: Try it: send @zipwx.bsky.social a zip code or town name, in a post or a DM, and get back current weather conditions. Add /forecast or /day for the forecast or the "on this day" history.
 
 ## Twitter SnowBot (@SnowBotDev)
 year: 2017
@@ -251,6 +239,18 @@ tags: Twitter APIs, Bot
 topics: Weather, Twitter, Bot
 
 A Direct Message webhook-driven bot on Twitter built to demonstrate the (then new) Direct Message and Account Activity APIs. This bot provided users a menu-driven UI for selecting snow report data provided by SnoCountry.
+
+## Real-time flood-warning software
+year: 1999–2012
+era: OneRain · Software engineer
+img: images/flood-software.png
+img focus: top right
+img zoom: 2.5
+tags: Real-time data, Hydrology, Early warning
+topics: Weather
+link: DIADvisor Base Station | https://onerain.com/product/diadvisor-base-station/
+
+Joined a start-up focused on installing and monitoring flood warning systems. Developed real-time software, became lead developer for flagship Windows project, then helped build out web version, focusing on APIs, data exchange, and data storage.
 
 # Moving and shaping data
 > Getting high-volume, real-time data where it needs to go, and the small tools that turn it into something people can use.
